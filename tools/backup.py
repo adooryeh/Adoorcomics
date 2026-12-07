@@ -1,5 +1,5 @@
 """Back up the public pages and images of the old Squarespace site."""
-import json, os, re, html, time, hashlib, urllib.request, urllib.parse
+import json, os, shutil, re, html, time, hashlib, urllib.request, urllib.parse
 S = "https://adoorcomics.squarespace.com/"
 SITE = "59bb42882aeba5061a5f88b3"
 PAGES = ["", "event", "blog", "blog/2023/11/lyon", "comics-work", "exhibit", "taskunmudaan", "about", "rsvp"]
@@ -15,19 +15,18 @@ def get(u):
             if n == 2: raise
             time.sleep(3)
 
+shutil.rmtree("backup", ignore_errors=True)
 os.makedirs("backup/pages", exist_ok=True); os.makedirs("backup/images", exist_ok=True)
 seen, failed = {}, []
 for p in PAGES:
     name = p.replace("/", "_") or "home"
     try:
-        j = json.loads(get(S + p + "?format=json")[0])
+        doc = get(S + p)[0].decode("utf-8")
     except Exception as e:
         failed.append([p, str(e)]); continue
-    keep = {k: j[k] for k in ("mainContent", "item", "items") if k in j}
-    keep = json.loads(json.dumps(keep), object_hook=lambda d: {k: v for k, v in d.items() if k not in ("author", "authorId", "email")})
-    body = keep.get("mainContent") or (keep.get("item") or {}).get("body") or ""
+    body = re.sub(r"<script.*?</script>", "", doc[doc.find("<body"):], flags=re.S)
     open(f"backup/pages/{name}.html", "w").write(body)
-    raw = html.unescape(json.dumps(keep, ensure_ascii=False).replace('\\"', '"'))
+    raw = html.unescape(body)
     for u in re.findall(r'https?://(?:images\.squarespace-cdn\.com|static1\.squarespace\.com)/[^\s"\'<>?\\)]+', raw):
         if SITE in u and not re.search(r'\.(css|js)$', u): seen.setdefault(u.replace("http://", "https://"), name)
 out = []
