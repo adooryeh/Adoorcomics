@@ -1,0 +1,20 @@
+name: Back up old site
+on:
+  workflow_dispatch:
+  push:
+    paths: [tools/backup.py]
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/backup.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backup
+          git commit -m "Back up old Squarespace site" || exit 0
+          git pull --rebase && git push
