@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIDE DOOR 委託報價｜Adoor Yeh Commissions 2027</title>
-<meta name="description" content="回答烏龜默古的幾個問題，就能拿到漫畫、插畫與設計的委託估價。">
+<meta name="description" content="回答烏龜默古的幾個問題，就能拿到漫畫、插畫與設計的委託估價。Commission comics, illustration and book covers from Adoor Yeh: get an estimate in English, French, Japanese or Spanish.">
+<link rel="canonical" href="https://adooryeh.github.io/Adoorcomics/commission/">
 <meta property="og:title" content="SIDE DOOR 委託報價 2027">
 <meta property="og:description" content="回答烏龜默古的幾個問題，就能拿到漫畫、插畫與設計的委託估價。">
 <meta property="og:type" content="website">
@@ -1617,6 +1618,7 @@ function unlock(){if(!sndOn)return;const ac=audio();if(!ac)return;try{const b=ac
   if(ac.state==='running')go2();else ac.resume().then(go2).catch(()=>{})}
 UNLOCK.forEach(e=>document.addEventListener(e,unlock,true));
 sndLabel();renderCV();go('lang',false);
+{const b=document.querySelector('[data-l="'+(new URLSearchParams(location.search).get('lang')||'').replace(/[^a-z]/g,'')+'"]');if(b)b.click()}
 if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{downloads=d||null},()=>{})}
 }
 </script>
