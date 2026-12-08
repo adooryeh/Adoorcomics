@@ -19,7 +19,7 @@
    COLOUR black and white pixels with forest green as the only colour: grey bricks and bamboo, forest-green water and leaves
    TYPE same as the CV: Archivo Black for the name and figures, Anonymous Pro for labels, Lora with Noto Sans TC for text
    LAYOUT laptop: stage (pond + dialogue) left, quest log right; phone: stage, quest log, slim total bar fixed at bottom */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b140f);--ink:light-dark(#15281c,#e1ece4);--sub:light-dark(#3f5c49,#9fbaa9);--win:light-dark(#ffffff,#111312);--bone:light-dark(#15281c,#f2f2ee);--mute:light-dark(#56695d,#a7b2ab);--leaf:light-dark(#2f6b45,#8fcf98);--gold:light-dark(#2f6b45,#9ad1a4);--field:light-dark(#ffffff,#0a0c0e);--hov:light-dark(#eaf3ec,#1c2a21);--line:light-dark(#c7d5cc,#3a4542);--px:"Anonymous Pro","Noto Sans TC","Noto Sans HK","PingFang TC","Microsoft JhengHei","Noto Sans JP",monospace;--disp:"Archivo Black","Noto Sans TC","Noto Sans HK","PingFang TC","Microsoft JhengHei","Noto Sans JP",sans-serif;--txt:"Lora","Noto Sans TC","Noto Sans HK","PingFang TC","Microsoft JhengHei","Noto Sans JP",serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b140f);--ink:light-dark(#15281c,#e1ece4);--sub:light-dark(#3f5c49,#9fbaa9);--win:light-dark(#ffffff,#111312);--bone:light-dark(#15281c,#f2f2ee);--mute:light-dark(#56695d,#a7b2ab);--leaf:light-dark(#2f6b45,#8fcf98);--gold:light-dark(#2f6b45,#9ad1a4);--field:light-dark(#ffffff,#0a0c0e);--hov:light-dark(#eaf3ec,#1c2a21);--line:light-dark(#c7d5cc,#3a4542);--px:"Anonymous Pro","Noto Sans TC","Noto Sans HK","PingFang TC","Microsoft JhengHei","Noto Sans JP","Noto Sans Thai",monospace;--disp:"Archivo Black","Noto Sans TC","Noto Sans HK","PingFang TC","Microsoft JhengHei","Noto Sans JP","Noto Sans Thai",sans-serif;--txt:"Lora","Noto Sans TC","Noto Sans HK","PingFang TC","Microsoft JhengHei","Noto Sans JP","Noto Sans Thai",serif}
 :lang(th){--px:"Anonymous Pro","Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI","Noto Sans TC",monospace;--disp:"Archivo Black","Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI","Noto Sans TC",sans-serif;--txt:"Lora","Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI","Noto Sans TC",serif}button[data-l=th]{font-family:"Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI",sans-serif}
 :lang(ja){--px:"Anonymous Pro","Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans TC",monospace;--disp:"Archivo Black","Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans TC",sans-serif;--txt:"Lora","Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans TC",serif}
 *{box-sizing:border-box;min-width:0}
@@ -1570,7 +1570,7 @@ function dep(twd){return twd>100000?['1/4',up100(twd/4)]:['1/2',up100(twd/2)]}
 function steps(){
   const t=totals(cart),l=L();
   return{
-    lang:{say:'……你好。Hello. こんにちは。Bonjour.\n請選擇語言 / Please choose a language.',langs:true},
+    lang:{say:'……你好。食飽未？食飽吂？食咗飯未呀？Hello. こんにちは。Bonjour. Guten Tag. ¡Hola! สวัสดี\n請選擇語言 / 請揀語言 / Please choose a language / 言語を選んでください / Choisissez une langue / Bitte Sprache wählen / Elija un idioma / กรุณาเลือกภาษา',langs:true},
     menu:{say:cart.length?l.more(cart.length):l.intro,
       opts:[...l.use.map((x,i)=>[x,l.useH[i],()=>{draft={use:i};return'kindCat'}]).filter((_,i)=>i!==3),[l.custom,l.customH,()=>{draft={};return'custom'}],...(cart.length?[[l.checkout,l.items(cart.length),()=>'time']]:[])]},
     custom:{say:l.customAsk,custom:true},
@@ -1988,4 +1988,5 @@ html{overflow-x:clip}
 .opts.big .opt:hover small,.opts.big .opt:focus-visible small{color:var(--bg)}
 .saytl{margin:-10px 0 18px;padding-left:12px;border-left:3px solid var(--leaf);font:400 15px/1.65 "Noto Sans","Noto Sans TC","Helvetica Neue",Arial,sans-serif;color:var(--sub);overflow-wrap:anywhere}
 :lang(th) :is(h1,h2,h3,.kicker,.folio,.mode,.name,.rt,#cardT){letter-spacing:0!important}:lang(th) :is(h1,#cardT,.about h2){line-height:1.35!important;font-weight:700!important}
+#say:has(~#ctl .langs){font-size:16px!important;line-height:1.6!important}
 </style>
