@@ -18,8 +18,8 @@ const st=document.createElement('style');st.textContent=`
 .vt-flip::view-transition-old(sheet){transform-origin:0 50%;animation:vtFlip .75s cubic-bezier(.45,.05,.55,.95) both;backface-visibility:hidden}
 @keyframes vtFlip{from{transform:perspective(1800px) rotateY(0)}60%{filter:brightness(.72)}to{transform:perspective(1800px) rotateY(-96deg);filter:brightness(.5)}}
 .vt-flip.vt-back::view-transition-old(sheet){z-index:1;animation:none}.vt-flip.vt-back::view-transition-new(sheet){z-index:2;transform-origin:0 50%;animation:vtFlip .75s cubic-bezier(.45,.05,.55,.95) reverse both}
-.vt-fell::view-transition-old(sheet){transform-origin:100% min(100%,92vh);animation:vtFell 1.05s both}
-@keyframes vtFell{0%{transform:rotate(0);animation-timing-function:ease-in-out}14%{transform:rotate(-1.2deg);animation-timing-function:ease-in-out}26%{transform:rotate(1.5deg);animation-timing-function:cubic-bezier(.7,0,.95,.5)}82%{transform:rotate(88deg);opacity:1;animation-timing-function:ease-out}90%{transform:rotate(85deg);opacity:1}100%{transform:rotate(88deg);opacity:0}}
+.vt-fell::view-transition-old(sheet){transform-origin:100% min(100%,92vh);animation:vtFell .6s both}
+@keyframes vtFell{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.55,0,.9,.55)}78%{transform:rotate(88deg);opacity:1;animation-timing-function:ease-out}88%{transform:rotate(85deg);opacity:1}100%{transform:rotate(88deg);opacity:0}}
 .vt-dot::view-transition-new(sheet){z-index:3;-webkit-mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .8px)) 0 0/18px 18px,radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .8px)) 9px 9px/18px 18px;mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .8px)) 0 0/18px 18px,radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .8px)) 9px 9px/18px 18px;animation:vtDot .75s linear both}
 @keyframes vtDot{from{--dot:0px}to{--dot:13px}}
 .vt-print::view-transition-new(sheet){z-index:3;animation:vtRoll .5s cubic-bezier(.4,0,.5,1) both,vtInk 1.1s both}
