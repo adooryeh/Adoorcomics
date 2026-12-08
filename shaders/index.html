@@ -27,29 +27,48 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;borde
 button{height:44px;padding:0 16px;border:1px solid #111;border-radius:0;background:#fff;color:#111;font:500 14px/1 var(--sans);letter-spacing:.04em;cursor:pointer;white-space:nowrap}button[aria-pressed=true]{background:#111;color:#fff}
 .off .ct{display:none}
 .life canvas{display:block;width:100%;aspect-ratio:4/3;background:#f3e6c4;touch-action:pan-y;cursor:crosshair}.life .ct{flex-wrap:wrap;gap:10px}.life label{flex:1 1 200px}@media(max-width:700px){.life canvas{aspect-ratio:4/5}}
+.gen canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}.gen:not(.ovl) canvas{aspect-ratio:4/3;background:#f3e6c4}.ovl .pic canvas{position:absolute;inset:0;height:100%;mix-blend-mode:multiply}.gen .ct{gap:10px}[data-fx=rays] .fx{mix-blend-mode:screen}[data-fx=rays].on:not(.raw) img{filter:brightness(.6) sepia(.3)}[data-fx=mist] .pic{aspect-ratio:16/9;background:linear-gradient(#b9d6c6,#f3e6c4)}
+.jump{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin:0 0 -40px;font:500 14px/40px var(--sans)}figure{scroll-margin-top:16px}@media(max-width:700px){.jump{margin:0 0 -24px;gap:0 14px}[data-fx=mist] .pic{aspect-ratio:4/5}.gen:not(.ovl) canvas{aspect-ratio:1}}
 footer{text-align:center;padding:30px 24px 70px;font:500 13px/2 var(--sans);letter-spacing:.06em;color:#555}
 @media(max-width:700px){header{padding-top:22px}main{grid-template-columns:minmax(0,1fr);padding:0 18px 30px;gap:64px}h1{margin-bottom:-36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><a class="logo" href="../"><img width="658" height="75" src="../img/logo.png" alt="＞－SIDE DOOR－＞"></a><p><a href="../">← 回首頁</a></p></header>
 <main><h1>畫面測試</h1>
-<figure class="w life" data-seed="11"><canvas role="img" aria-label="紅綠雙色墨點從大伐木標誌散開，自己聚成會動的細胞"></canvas>
+<nav class="jump" aria-label="測試清單"><a href="#life">墨點生物</a><a href="#tree">長樹</a><a href="#ring">年輪</a><a href="#slime">黏菌</a><a href="#react">樹皮紋</a><a href="#bird">鳥群</a><a href="#smoke">製材廠冒煙</a><a href="#rays">林間光束</a><a href="#mist">山嵐</a><a href="#water">池水</a><a href="#door">側門</a><a href="#fold">摺過的海報</a><a href="#silk">單色絹印</a><a href="#dither">像素運材車</a><a href="#metal">不鏽鋼標誌</a><a href="#cmyk">四色網點</a></nav>
+<figure id="life" class="w life" data-seed="11"><canvas role="img" aria-label="紅綠雙色墨點從大伐木標誌散開，自己聚成會動的細胞"></canvas>
 <figcaption><h2>墨點生物 Particle Life</h2><p>紅、綠兩色墨點，各分三種脾氣，有喜歡的也有討厭的，自己聚成細胞、互相追逐。手指劃過會把牠們撥開。</p><div class="ct"><button type="button" class="nw">換一組規則</button><button type="button" class="lg">從標誌重來</button><button type="button" class="pl">暫停</button><label>數量<input type="range" min="0" max="1" step=".01" value=".35"></label></div></figcaption></figure>
-<figure class="w" data-fx="water"><div class="pic"><img width="1600" height="1777" src="../img/home2.jpg" alt="池塘邊的斜屋頂木造建築，水面上有長草的浮木"><div class="fx" data-src="pond.jpg"></div></div>
+<figure id="tree" class="w gen" data-g="tree"><canvas role="img" aria-label="一排會生長的針葉樹，點擊後倒下並長出次生林"></canvas>
+<figcaption><h2>長樹</h2><p>點一棵樹，它就倒下，留下樹頭；空地再長出闊葉的次生林。</p><div class="ct"><button type="button" class="rs">重新造林</button><button type="button" class="pl">暫停</button></div></figcaption></figure>
+<figure id="ring" class="gen" data-g="ring"><canvas role="img" aria-label="一圈圈往外長的年輪"></canvas>
+<figcaption><h2>年輪</h2><p>一年一圈往外長，雨水少的年份圈比較窄。按住一邊，那裡會鼓出樹節。</p><div class="ct"><button type="button" class="rs">再種一棵</button><button type="button" class="pl">暫停</button></div></figcaption></figure>
+<figure id="slime" class="gen" data-g="slime"><canvas role="img" aria-label="黏菌演算法織成的網"></canvas>
+<figcaption><h2>黏菌</h2><p>上萬個小點循著氣味找路，織成像林道、也像根系的網。手指是食物。</p><div class="ct"><button type="button" class="rs">重來</button><button type="button" class="pl">暫停</button></div></figcaption></figure>
+<figure id="react" class="gen" data-g="react"><canvas role="img" aria-label="反應擴散長出的樹皮紋路"></canvas>
+<figcaption><h2>樹皮紋</h2><p>兩種墨水互相吃掉對方，自己長成樹皮的紋路。手指劃過會滴墨。</p><div class="ct"><button type="button" class="rs">重來</button><button type="button" class="pl">暫停</button></div></figcaption></figure>
+<figure id="bird" class="gen ovl" data-g="bird"><div class="pic"><img loading="lazy" width="1600" height="1777" src="../img/home2.jpg" alt="池塘邊的斜屋頂木造建築與樹林"><canvas aria-hidden="true"></canvas></div>
+<figcaption><h2>鳥群</h2><p>鳥只在原稿的天空裡飛，手指靠近就散開。</p><div class="ct"><button type="button" class="rs">重來</button><button type="button" class="pl">暫停</button></div></figcaption></figure>
+<figure id="smoke" class="gen ovl" data-g="smoke"><div class="pic"><img loading="lazy" width="1080" height="1350" src="../img/gf2.jpg" alt="THE GREAT FELLING 主視覺，遠方是製材廠與煙囪"><canvas aria-hidden="true"></canvas></div>
+<figcaption><h2>製材廠冒煙</h2><p>只有煙囪那一角在動，煙像水彩一樣疊在畫上。</p><div class="ct"><button type="button" class="rs">重來</button><button type="button" class="pl">暫停</button></div></figcaption></figure>
+<figure id="rays" data-fx="rays"><div class="pic"><img loading="lazy" width="1600" height="1777" src="../img/home2.jpg" alt="池塘邊的斜屋頂木造建築與樹林"><div class="fx"></div></div>
+<figcaption><h2>林間光束</h2><p>光從右上方斜斜灑進樹林，慢慢移動。</p><div class="ct"><label>光線<input type="range" min="0" max="1" step=".01" value=".6"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
+<figure id="mist" class="w" data-fx="mist"><div class="pic"><div class="fx"></div></div>
+<figcaption><h2>山嵐</h2><p>流動漸層加顆粒，可以當整頁背景。</p><div class="ct"><label>顆粒<input type="range" min="0" max="1" step=".01" value=".35"></label></div></figcaption></figure>
+<figure id="water" class="w" data-fx="water"><div class="pic"><img width="1600" height="1777" src="../img/home2.jpg" alt="池塘邊的斜屋頂木造建築，水面上有長草的浮木"><div class="fx" data-src="pond.jpg"></div></div>
 <figcaption><h2>池水</h2><p>前景的水面在動，房子、浮木和墨線框不動。</p><div class="ct"><label>水波<input type="range" min="0" max="1" step=".01" value=".5"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
-<figure data-fx="door"><div class="pic"><img width="1080" height="1350" src="../img/gf2.jpg" alt="THE GREAT FELLING 主視覺：女子坐在貯木池的原木上"><div class="fx"></div></div>
+<figure id="door" data-fx="door"><div class="pic"><img width="1080" height="1350" src="../img/gf2.jpg" alt="THE GREAT FELLING 主視覺：女子坐在貯木池的原木上"><div class="fx"></div></div>
 <figcaption><h2>側門</h2><p>長虹玻璃拉門，在圖上左右拖就能推開。</p><div class="ct"><label>開門<input type="range" min="0" max="1" step=".005" value=".42"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
-<figure data-fx="fold"><div class="pic"><img width="1132" height="1601" loading="lazy" src="../img/gf1.jpg" alt="《大伐木》漫畫原稿展主視覺"><div class="fx"></div></div>
+<figure id="fold" data-fx="fold"><div class="pic"><img width="1132" height="1601" loading="lazy" src="../img/gf1.jpg" alt="《大伐木》漫畫原稿展主視覺"><div class="fx"></div></div>
 <figcaption><h2>摺過的海報</h2><p>紙纖維、摺痕和皺褶。</p><div class="ct"><label>摺痕<input type="range" min="0" max="1" step=".01" value=".9"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
-<figure data-fx="silk"><div class="pic"><img width="640" height="792" loading="lazy" src="../img/m2.jpg" alt="索道吊運原木的墨線圖"><div class="fx"></div></div>
+<figure id="silk" data-fx="silk"><div class="pic"><img width="640" height="792" loading="lazy" src="../img/m2.jpg" alt="索道吊運原木的墨線圖"><div class="fx"></div></div>
 <figcaption><h2>單色絹印</h2><p>深林綠印在牛皮紙上。</p><div class="ct"><label>網點<input type="range" min="0" max="1" step=".01" value=".14"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
-<figure data-fx="dither"><div class="pic"><img width="958" height="1270" loading="lazy" src="../img/404.jpg" alt="運材卡車在山路上，大字「嗙！」"><div class="fx"></div></div>
+<figure id="dither" data-fx="dither"><div class="pic"><img width="958" height="1270" loading="lazy" src="../img/404.jpg" alt="運材卡車在山路上，大字「嗙！」"><div class="fx"></div></div>
 <figcaption><h2>像素運材車</h2><p>兩色抖色，像早期電玩畫面。</p><div class="ct"><label>像素<input type="range" min="0" max="1" step=".01" value=".15"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
-<figure class="w" data-fx="metal"><div class="pic"><img width="1100" height="824" loading="lazy" src="logo.png" alt="/// 木伐大 /// 1959-1973 標誌"><div class="fx" data-src="logo-metal.png"></div></div>
+<figure id="metal" class="w" data-fx="metal"><div class="pic"><img width="1100" height="824" loading="lazy" src="logo.png" alt="/// 木伐大 /// 1959-1973 標誌"><div class="fx" data-src="logo-metal.png"></div></div>
 <figcaption><h2>不鏽鋼標誌</h2><p>大伐木標誌變成流動的金屬。</p><div class="ct"><label>反光<input type="range" min="0" max="1" step=".01" value=".25"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
-<figure class="w" data-fx="cmyk"><div class="pic"><img width="1420" height="2000" loading="lazy" src="../img/l2.jpg" alt="LOTTERY 內頁，烏龜"><div class="fx"></div></div>
+<figure id="cmyk" class="w" data-fx="cmyk"><div class="pic"><img width="1420" height="2000" loading="lazy" src="../img/l2.jpg" alt="LOTTERY 內頁，烏龜"><div class="fx"></div></div>
 <figcaption><h2>四色網點</h2><p>色鉛筆原稿換成青、洋紅、黃、黑四色印刷網點。</p><div class="ct"><label>網點<input type="range" min="0" max="1" step=".01" value=".2"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
 </main>
 <footer>© 2010-2026 Adoor Yeh All Rights Reserved<br>Powered by <a href="https://shaders.paper.design">Paper Shaders</a></footer>
-<script src="paper.js" defer></script><script src="life.js" defer></script>
+<script src="paper.js" defer></script><script src="life.js" defer></script><script src="grow.js" defer></script>
 </body></html>
