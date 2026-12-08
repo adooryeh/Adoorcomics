@@ -1,7 +1,7 @@
-/* Particle Life: six inks, one 6×6 table of who is drawn to whom. No creature is drawn; they emerge. */
+/* Particle Life: six species printed in two inks, one 6×6 table of who is drawn to whom. No creature is drawn; they emerge. */
 {
 const fig=document.querySelector('.life'),cv=fig.querySelector('canvas'),g=cv.getContext('2d'),q=s=>fig.querySelector(s);
-const INK=['#c4301a','#ea7317','#efb02c','#0c6b5c','#1f4b8c','#1d1a16'],K=INK.length,B=.3,DT=.016,DAMP=Math.pow(.5,DT/.04);
+const INK=['#c4301a','#0d4540','#c4301a','#0d4540','#c4301a','#0d4540'],K=INK.length,B=.3,DT=.016,DAMP=Math.pow(.5,DT/.04);
 let W=0,H=0,R=44,n=0,x,y,vx,vy,c,A,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,seen=false,raf=0,hold=0,pt=null,logo=null;
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* each ink likes itself, chases one or two others and flees the rest */
