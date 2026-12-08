@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<title>畫面測試 ＞ーSIDE DOORー＞ Adoor Yeh</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="阿多的原稿與 Paper Shaders 的動態畫面測試。">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sans:"Work Sans","Noto Sans TC",sans-serif;--serif:"Noto Serif TC",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#111;font:16px/1.9 var(--serif);letter-spacing:.03em;overflow-x:clip}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}:focus-visible{outline:2px solid #111;outline-offset:4px}
+img{display:block;width:100%;height:auto}
+header{padding:38px 18px 0;text-align:center}.logo{display:inline-block;width:228px}
+header p{font:500 15px/44px var(--sans);letter-spacing:.06em;margin:14px 0 22px}
+main{max-width:1120px;margin:auto;padding:0 36px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:88px 56px;align-items:start}
+h1{grid-column:1/-1;font:500 22px/1.6 var(--sans);letter-spacing:.06em;text-align:center;margin:0 0 -56px}
+figure{margin:0}.w{grid-column:1/-1;width:min(100%,820px);margin:auto}
+.pic{position:relative}.fx{position:absolute;inset:0;opacity:0;transition:opacity .4s}.on .fx{opacity:1}.raw .fx{opacity:0!important}
+[data-fx=metal] .pic{background:#7cc7ba}[data-fx=metal] .pic img{padding:0}[data-fx=metal].on:not(.raw) .pic img{opacity:0}[data-fx=fold].on:not(.raw) .pic img{opacity:0}
+/* only the foreground water moves: pond.png masks it */
+[data-fx=water] .fx{-webkit-mask:url(pond.png) 0 0/100% 100%;mask:url(pond.png) 0 0/100% 100%}
+[data-fx=door] .pic{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}[data-fx=door] img{pointer-events:none}
+h2{font:500 17px/1.6 var(--sans);letter-spacing:.06em;margin:18px 0 2px}figcaption p{margin:0 0 8px;font-size:15px;line-height:1.8}
+.ct{display:flex;align-items:center;gap:18px;font:500 14px/1.4 var(--sans);letter-spacing:.04em}.ct label{flex:1;display:flex;align-items:center;gap:14px;white-space:nowrap}
+input{flex:1;appearance:none;-webkit-appearance:none;height:44px;margin:0;background:linear-gradient(#111,#111) center/100% 1px no-repeat;cursor:pointer}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#111;border:0}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#111;border:0}
+button{height:44px;padding:0 16px;border:1px solid #111;border-radius:0;background:#fff;color:#111;font:500 14px/1 var(--sans);letter-spacing:.04em;cursor:pointer;white-space:nowrap}button[aria-pressed=true]{background:#111;color:#fff}
+.off .ct{display:none}
+footer{text-align:center;padding:30px 24px 70px;font:500 13px/2 var(--sans);letter-spacing:.06em;color:#555}
+@media(max-width:700px){header{padding-top:22px}main{grid-template-columns:minmax(0,1fr);padding:0 18px 30px;gap:64px}h1{margin-bottom:-36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a class="logo" href="../"><img width="658" height="75" src="../img/logo.png" alt="＞－SIDE DOOR－＞"></a><p><a href="../">← 回首頁</a></p></header>
+<main><h1>畫面測試</h1>
+<figure class="w" data-fx="water"><div class="pic"><img width="1600" height="1777" src="../img/home2.jpg" alt="池塘邊的斜屋頂木造建築，水面上有長草的浮木"><div class="fx" data-src="pond.jpg"></div></div>
+<figcaption><h2>池水</h2><p>前景的水面在動，房子、浮木和墨線框不動。</p><div class="ct"><label>水波<input type="range" min="0" max="1" step=".01" value=".5"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
+<figure data-fx="door"><div class="pic"><img width="1080" height="1350" src="../img/gf2.jpg" alt="THE GREAT FELLING 主視覺：女子坐在貯木池的原木上"><div class="fx"></div></div>
+<figcaption><h2>側門</h2><p>長虹玻璃拉門，在圖上左右拖就能推開。</p><div class="ct"><label>開門<input type="range" min="0" max="1" step=".005" value=".42"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
+<figure data-fx="fold"><div class="pic"><img width="1132" height="1601" loading="lazy" src="../img/gf1.jpg" alt="《大伐木》漫畫原稿展主視覺"><div class="fx"></div></div>
+<figcaption><h2>摺過的海報</h2><p>紙纖維、摺痕和皺褶。</p><div class="ct"><label>摺痕<input type="range" min="0" max="1" step=".01" value=".55"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
+<figure data-fx="silk"><div class="pic"><img width="640" height="792" loading="lazy" src="../img/m2.jpg" alt="索道吊運原木的墨線圖"><div class="fx"></div></div>
+<figcaption><h2>單色絹印</h2><p>深林綠印在牛皮紙上。</p><div class="ct"><label>網點<input type="range" min="0" max="1" step=".01" value=".14"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
+<figure data-fx="dither"><div class="pic"><img width="958" height="1270" loading="lazy" src="../img/404.jpg" alt="運材卡車在山路上，大字「嗙！」"><div class="fx"></div></div>
+<figcaption><h2>像素運材車</h2><p>兩色抖色，像早期電玩畫面。</p><div class="ct"><label>像素<input type="range" min="0" max="1" step=".01" value=".15"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
+<figure class="w" data-fx="metal"><div class="pic"><img width="1100" height="824" loading="lazy" src="logo.png" alt="/// 木伐大 /// 1959-1973 標誌"><div class="fx" data-src="logo-metal.png"></div></div>
+<figcaption><h2>不鏽鋼標誌</h2><p>大伐木標誌變成流動的金屬。</p><div class="ct"><label>反光<input type="range" min="0" max="1" step=".01" value=".25"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
+<figure class="w" data-fx="cmyk"><div class="pic"><img width="1420" height="2000" loading="lazy" src="../img/l2.jpg" alt="LOTTERY 內頁，烏龜"><div class="fx"></div></div>
+<figcaption><h2>四色網點</h2><p>色鉛筆原稿換成青、洋紅、黃、黑四色印刷網點。</p><div class="ct"><label>網點<input type="range" min="0" max="1" step=".01" value=".2"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
+</main>
+<footer>© 2010-2026 Adoor Yeh All Rights Reserved<br>Powered by <a href="https://shaders.paper.design">Paper Shaders</a></footer>
+<script src="paper.js" defer></script>
+</body></html>
