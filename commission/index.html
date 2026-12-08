@@ -211,10 +211,10 @@ button{font:inherit;color:inherit}
 </style>
 <script>
 {
-const LANGS=[['zh','臺華語'],['nan','台語'],['hak','客家語'],['en','English'],['ja','日本語'],['fr','Français']];
-const LOC={zh:'zh-TW',en:'en-GB',ja:'ja-JP',nan:'zh-TW',hak:'zh-TW',fr:'fr-FR'};
-const CJK_FONT={zh:'Noto Sans TC',nan:'Noto Sans TC',hak:'Noto Sans TC',ja:'Noto Sans JP',en:'Noto Sans TC',fr:'Noto Sans TC'};
-const CONTRACT_LANGS={zh:['zh'],nan:['zh'],hak:['zh'],en:['en'],ja:['ja','en'],fr:['fr','en']};
+const LANGS=[['zh','臺華語'],['nan','台語'],['hak','客家語'],['yue','香港話'],['en','English'],['ja','日本語'],['fr','Français']];
+const LOC={zh:'zh-TW',en:'en-GB',ja:'ja-JP',nan:'zh-TW',hak:'zh-TW',yue:'zh-HK',fr:'fr-FR'};
+const CJK_FONT={zh:'Noto Sans TC',nan:'Noto Sans TC',hak:'Noto Sans TC',yue:'Noto Sans TC',ja:'Noto Sans JP',en:'Noto Sans TC',fr:'Noto Sans TC'};
+const CONTRACT_LANGS={zh:['zh'],nan:['zh'],hak:['zh'],yue:['zh'],en:['en'],ja:['ja','en'],fr:['fr','en']};
 const plural=(n,a,b)=>n===1?a:b;
 const T={
 zh:{h1:'委託報價',hdr:'回答默古的問題，就能算出委託估價。漫畫按頁數計價。',
@@ -1171,7 +1171,7 @@ es:['¿Dónde se utilizará, si me permite la pregunta?','¿Qué tamaño tendrá
 esl:['¿Dónde se va a usar, si me permite preguntar?','¿Qué tamaño va a tener el anuncio?']};
 for(const L in W){T[L].useQ=W[L][0];T[L].sizeQ=W[L][1]}})();
 
-const MODE_L={zh:['自動','白天','夜晚'],en:['Auto','Day','Night'],ja:['自動','昼','夜'],nan:['自動','日時','暗時'],hak:['自動','日時','夜晡'],fr:['Auto','Jour','Nuit'],de:['Auto','Tag','Nacht'],es:['Auto','Día','Noche'],esl:['Auto','Día','Noche']};
+const MODE_L={zh:['自動','白天','夜晚'],en:['Auto','Day','Night'],ja:['自動','昼','夜'],nan:['自動','日時','暗時'],hak:['自動','日時','夜晡'],yue:['自動','日頭','夜晚'],fr:['Auto','Jour','Nuit'],de:['Auto','Tag','Nacht'],es:['Auto','Día','Noche'],esl:['Auto','Día','Noche']};
 const CP={
 zh:{title:'委託創作合約書',no:n=>`合約編號：${n}`,parties:'立合約人',a:x=>`甲方（委託方）：${x}`,contact:(c,t)=>`聯絡人：${c||'＿＿＿＿＿＿'}　電話：${t||'＿＿＿＿＿＿'}`,email:e=>`Email：${e}`,addr:a=>`地址：${a||'＿＿＿＿＿＿＿＿＿＿＿＿'}`,id:i=>`統一編號或身分證字號：${i||'＿＿＿＿＿＿'}`,b:'乙方（創作者）：Adoor Yeh 阿多　本名：＿＿＿＿＿＿',bEmail:'Email：adoor.yeh@pm.me',
   intro:'甲方委託乙方進行下列創作，雙方同意訂定本合約條款如下：',
@@ -1308,6 +1308,7 @@ en:{clients:'Clients and publications',cv:'Selected CV',follow:'Follow Adoor',g:
 };
 const CV_T={ja:{clients:'主な取引先・掲載誌',cv:'経歴',follow:'アドゥオをフォロー',g:{res:'レジデンス',grant:'助成・受賞',book:'書籍',exh:'展示・フェスティバル'}},
   nan:{clients:'合作對象',cv:'經歷',follow:'綴阿多',g:{res:'駐村',grant:'獎助佮入圍',book:'出版',exh:'展覽佮漫畫節'}},
+  yue:{clients:'合作單位',cv:'經歷',follow:'追蹤阿多',g:{res:'駐村',grant:'獎助同入圍',book:'出版',exh:'展覽同漫畫節'}},
   hak:{clients:'合作對象',cv:'經歷',follow:'跈阿多',g:{res:'駐村',grant:'獎助同入圍',book:'出版',exh:'展覽同漫畫節'}},
   fr:{clients:'Clients et publications',cv:'Parcours',follow:'Suivre Adoor',g:{res:'Résidences',grant:'Bourses et prix',book:'Livres',exh:'Expositions et festivals'}},
   de:{clients:'Kunden und Veröffentlichungen',cv:'Werdegang',follow:'Adoor folgen',g:{res:'Residenzen',grant:'Förderungen und Preise',book:'Bücher',exh:'Ausstellungen und Festivals'}},
@@ -1319,9 +1320,9 @@ en:['Wallpaper*','Wonderland','Interview','Harper’s BAZAAR','Slowork Publishin
 ja:['Wallpaper*','Wonderland','Interview','Harper’s BAZAAR','慢工文化（Slowork Publishing）','前衛出版社','新活水 Fountain','CCC 創作集','BO-ING Comix','慈心有機農業発展基金会','目宿メディア','Fa 電影欣賞','衛武営 本事','PAR 表演藝術','原視界（Indigenous Sight）','黒熊学院 Kuma Academy','bd BOUM'],
 fr:['Wallpaper*','Wonderland','Interview','Harper’s BAZAAR','Slowork Publishing','Éditions Avanguard','magazine Fountain','CCC Comic Collection','BO-ING Comix','Fondation Tse-Xin pour l’agriculture biologique','Fisfisa Media','Film Appreciation Journal','magazine BENSHI, Weiwuying','PAR Performing Arts Review','Indigenous Sight','Kuma Academy','bd BOUM']};
 function renderCV(){
-  const lg=lang||'zh',base=['zh','nan','hak'].includes(lg)?CVD.zh:CVD.en,tt={...base,...(CV_T[lg]||{})};
+  const lg=lang||'zh',base=['zh','nan','hak','yue'].includes(lg)?CVD.zh:CVD.en,tt={...base,...(CV_T[lg]||{})};
   $('cvClientsT').textContent=tt.clients;$('cvT').textContent=tt.cv;$('followT').textContent=tt.follow;
-  $('clients').innerHTML=(CLIENTS[lg]||(['nan','hak'].includes(lg)?CLIENTS.zh:CLIENTS.en)).map(c=>`<li>${esc(c)}</li>`).join('');
+  $('clients').innerHTML=(CLIENTS[lg]||(['nan','hak','yue'].includes(lg)?CLIENTS.zh:CLIENTS.en)).map(c=>`<li>${esc(c)}</li>`).join('');
   $('cvList').innerHTML=['res','grant','book','exh'].map(k=>`<div class="cvg"><h3>${esc(tt.g[k])}</h3><dl>${base.items[k].map(([y,x])=>`<dt>${esc(y)}</dt><dd>${esc(x)}</dd>`).join('')}</dl></div>`).join('');
 }
 
@@ -1384,7 +1385,7 @@ draw:'<path d="M10 38l4-12L32 8l8 8-18 18z" fill="var(--win)"/><path d="M14 26l8
 design:'<path d="M8 40V12l28 28z" fill="var(--win)"/><path d="M14 34v-8l8 8zM30 6l12 12-4 4-12-12zM33 9l-2 2M36 12l-2 2M39 15l-2 2"/>'};
 const icoSvg=k=>ICON[k]?`<span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48">${ICON[k]}</svg></span>`:'';
 const RATES={TWD:1,USD:32.3,EUR:36.38,GBP:42.23,JPY:0.1968,KRW:0.0206,HKD:4.067,CNY:4.692,SGD:24.67,MYR:7.864,THB:0.9638,AUD:21.91,CAD:22.43,CHF:39.425};let RATE_SRC=null;
-const CUR_DEF={zh:'USD',nan:'USD',hak:'USD',en:'GBP',ja:'JPY',fr:'EUR',de:'EUR',es:'EUR',esl:'USD'};
+const CUR_DEF={zh:'USD',nan:'USD',hak:'USD',yue:'HKD',en:'GBP',ja:'JPY',fr:'EUR',de:'EUR',es:'EUR',esl:'USD'};
 let cur=null;try{cur=localStorage.getItem('sdcur')}catch(e){}
 const KINDS=['comic','illus','cover','line','live','portrait','motion','graphic','web','packI','packD'];const KCAT={draw:['comic','illus','packI','line','live','portrait'],design:['cover','packD','graphic','motion','web']};const BULK=['illus','cover','line','graphic','packI','packD'];
 const DET={comic:['bw','color'],illus:['a6','a5i','a4i','a3i','a2i'],cover:['art','full'],line:['st','an'],mural:['in','out'],live:['sk','lg'],portrait:['hd','hb','fb'],motion:['mg','fbf'],graphic:['po','dm','logo','pg'],web:['wd','wb'],packI:['pi1','pi2'],packD:['pd1','pd2','pd3']};
@@ -1399,6 +1400,53 @@ for(const k in T)T[k].qty={...T[k].qty,comic:T[k].qty.comic+'\n'+(d[k]||(k.start
 
 {const d={zh:['每一項的交期可以不一樣。','全部同一天'],nan:['逐項的交期會使無仝。\u0001Ta̍k hāng ê kau-kî ē-sái bô-kâng.\u0002','攏仝一工'],hak:['每項个交期做得無共樣。','全部共一日'],ja:['一件ごとに納期を変えてもよかど。','ぜんぶ同じ日'],en:['Each item can have its own date.','Same date for all'],fr:['Chaque élément peut avoir sa propre date.','Même date pour tout'],de:['Jeder Auftrag kann einen eigenen Termin haben.','Alle am selben Tag'],es:['Cada encargo puede tener su propia fecha.','Misma fecha para todo']};
 for(const k in T)[T[k].dueEach,T[k].dueSame]=d[k]||(k.startsWith('es')?d.es:d.en)}
+/* 香港話：以臺華語為底，覆寫成粵語 */
+{const z=T.zh,m=(a,b)=>({...a,...b});
+T.yue=m(z,{h1:'委託報價',hdr:'答咗默古嘅問題，就計到委託估價。漫畫按頁數計。',
+intro:'我係阿多喺阿婆屋企領養返嚟嘅，年紀大過阿多。\n嚟，話俾阿伯知先，今次嘅作品想用喺邊度呀？',more:n=>`好，好，已經揀咗 ${n} 項。\n……下一份打算用喺邊度呀？`,
+kind:m(z.kind,{cover:'書籍封面',live:'現場創作',portrait:'人像畫',web:'網頁設計'}),
+kindH:m(z.kindH,{line:'一套 8～40 張',mural:'材料另計',live:'活動速寫、大型現場創作、壁畫',portrait:'現場擺檔畫'}),
+unit:m(z.unit,{live:n=>'個鐘',portrait:n=>'個鐘'}),
+checkout:'睇揀咗啲乜，結帳',items:n=>`一共 ${n} 項`,
+qty:{comic:'呢份大約要畫幾多頁呀？\n多頁有優惠：4 頁起 95 折，8 頁起 9 折，16 頁起 85 折。',illus:'想要幾多張插畫呀？',cover:'要做幾多本書嘅封面呀？',line:'呢套貼圖要幾多張呀？\nLINE 貼圖一套 8、16、24、32 或者 40 張。',mural:'幅牆大約幾多平方米呀？',live:'要喺現場畫幾多個鐘呀？',portrait:'要擺檔畫幾多個鐘呀？',motion:'條片大約幾多秒呀？',graphic:'要設計幾多件呀？',web:'個網站大約幾多頁呀？',packI:'要畫幾多款包裝呀？',packD:'要設計幾多款包裝呀？',pg:'呢本大約幾多頁呀？\n最低收費 NT$8,000。'},
+qtyErr:'請填 1 至 2000 之間嘅數字。',
+dq:{comic:'要黑白，定係彩色呀？',illus:'插畫要咩尺寸呀？',cover:'淨係要封面插畫，定係連封面設計一齊做呀？',line:'要靜態，定係動態貼圖呀？',mural:'室內，定係戶外呀？',live:'係邊一種現場創作呀？',portrait:'要畫到邊度呀？',motion:'想要邊一種動態呀？',graphic:'係邊一種平面設計呀？',web:'需要做到邊一步呀？',packI:'插畫範圍去到邊度呀？',packD:'設計範圍去到邊度呀？'},
+det:m(z.det,{l:'滿版或者跨頁',art:'淨係封面插畫',full:'插畫連封面設計',hd:'大頭',a2i:'A2 或以上',mg:'動態圖像／文字動畫',fbf:'逐格手繪動畫',dm:'單張／傳單',logo:'標誌／品牌識別',pg:'小冊子或者書籍內文排版',wb:'設計＋整網站',pi2:'系列插畫＋延伸圖案',pd2:'連刀模展開同印刷檔'}),
+detH:m(z.detH,{an:'320×270 px，一套最多 24 張',pg:'最低收費 NT$8,000'}),
+useQ:'呢份會用喺邊度呀？',use:['雜誌／媒體','出版／書籍內頁','公共機構／展覽教育','品牌／商品包裝','廣告','個人','私人企業'],useH:['報紙雜誌單次刊登','書籍、繪本、漫畫出版','博物館、政府、展覽、教材','商品、包裝、周邊','廣告活動、戶外廣告牌','私人收藏、送禮','公司內部、辦公室、簡報'],
+terrQ:'打算喺邊度發行呀？',terr:['一個國家或地區','全球'],terrH:['揀一個發行地','多個地方或者全球發行'],
+countryQ:'喺邊個地方發行呀？\n打幾隻字，阿伯幫你搵。',countryErr:'唔該喺清單度揀一個地方。',
+added:(d,p)=>`好，幫你記低咗：\n${d}，大約 ${p}。\n……仲想揀啲咩呀？`,addMore:'再揀一項',toOpts:'返去選項',checkoutNowH:'揀交稿日，計總價',
+time:(n,d,f)=>`一共 ${n} 項。\n照阿多嘅行程，最快 ${f} 就完成到。\n你想邊日交稿呀？太趕嘅話，要加啲加急費㗎。`,
+noDue:'唔設期限',dateErr:'叮叮噹，放假喇！請揀出年或之後嘅日子。',dueAria:'交稿日',empty:'張單仲係空嘅，揀啲嘢先啦。',
+tooFast:due=>`……呵呵，${due}之前畫唔切㗎。\n老烏龜成日覺得，慢工出細貨。轉第二日好唔好呀？`,
+rushH:'要加加急費',normalH:'正常進度',pickOther:'自己揀第二日',
+done:(n,t,dp)=>`張單幫你寫好喇。\n一共 ${n} 項，估價大約 ${t}，訂金 ${dp}。\n……跟住想點做呀？`,
+toContract:'填資料，匯出合約',toContractH:'整一份委託合約 Word 檔',copy:'複製張單',copyH:'貼落訊息度寄俾阿多',mail:'寫信俾阿多',backAdd:'返去選項再揀',
+contractSay:'……合約要寫低委託方嘅資料。\n填好之後撳「匯出合約」，就會有 Word 檔。',
+f:m(z.f,{namePh:'公司或者個人全名',contact:'聯絡人',id:'商業登記號碼或者身份證號碼',opt:'可以唔填'}),
+reqErr:'請填委託方名稱同 Email。',noDl:'呢個畫面下載唔到檔案，請用電腦瀏覽器打開呢頁。',declined:'取消咗下載。',failed:'下載唔成功，請遲啲再試。',
+exported:'合約匯出好喇。\n請你睇一睇，雙方簽名之後寄俾阿多。\n簽約後三個工作天內，草稿就會送到。',again:'再匯出一次',
+back:'上一步',cartEmpty:'張單係空嘅。',due:'交稿日',rush:'加急',none:'冇',atCheckout:'結帳嗰陣揀',tooTight:'交稿日太趕',composing:'揀緊',
+notePre:'未揀交稿日之前，先用唔加急嘅價錢估算。',noteDone:'呢個係估價，包製作、基本授權，每項改兩次。正式金額以阿多回覆為準。簽約嗰陣俾訂金：總價超過 NT$100,000 俾 1/4，其他俾 1/2；簽約後三個工作天內交草稿，交稿嗰陣俾尾數。',
+mailLine:'委託電郵：adoor.yeh@pm.me',barA:'睇明細',approx:'大約',del:'刪除呢項',half:'半日',
+copied:'複製咗，貼落訊息或者電郵度寄俾阿多就得。',copyFail:'自動複製唔到，請自己揀選報價卷軸。',mailFail:'如果冇打開電郵程式，請寫信去 adoor.yeh@pm.me。',
+sum:m(z.sum,{due:'交稿日',undecided:'未定',rush:'加急',foot:'包製作、基本授權，每項改兩次；正式金額以阿多回覆為準。'}),
+kindQ:'呢份想請阿多做啲咩呀？',custom:'其他用途',customH:'自己填',customAsk:'請你簡單講下呢個用途。\n阿伯再問幾條問題，幫你對返個啱嘅價錢。',customPh:'例如：社區刊物封面',customErr:'請寫低用途先。',
+g1:'呢個用途，係咪用嚟賣嘢，或者幫品牌、商品宣傳呀？',g1n:'唔係',g1nH:'內容、非牟利或者公共用途',g1y:'係',g2a:'比較似邊一種呀？',g2a0H:'雜誌、報紙、網上文章',g2a2:'展覽、教育或者公共機構',g2b:'作品會喺邊度出現呀？',g2b0:'商品或者包裝上面',g2b0H:'要賣嘅嘢',g2b1H:'廣告、廣告牌、宣傳活動',g2b2:'兩樣都有',
+mapped:(c,u)=>`明白喇。「${c}」就跟「${u}」咁計。\n……呢份想請阿多做啲咩呀？`,
+finish:'預計完成',hours:n=>`${n} 個鐘`,sizeQ:'廣告要做幾大呀？',size:m(z.size,{six:'巴士站廣告 6-sheet',big:'大型戶外廣告牌 48-sheet',dig:'數碼屏幕',igp:'IG 帖文',fbp:'FB 帖文',fbe:'FB 活動封面'}),
+sizeCQ:'請你寫低尺寸，例如 300×200 cm。',sizeErr:'請輸入尺寸。',bulk:'張數多有優惠，越多張，每張越抵。',eoy:'年尾就俾阿多唞下，唔接單喇。',
+sizeCatQ:'廣告係印刷品，定係數碼版面呀？',cat:{p:'印刷',d:'數碼'},catH:{p:'A4、A5、明信片、海報、廣告牌',d:'IG、FB、YouTube、屏幕'},
+lineQtyErr:'請揀 8、16、24、32 或者 40 張。',lineAnErr:'動態貼圖一套最多 24 張，請改張數或者揀靜態。',notList:'以上都唔係，自己填',
+whereQ:'要喺邊度畫呀？',travelNote:'海外現場創作：來回機票、住宿、當地交通同每日膳食費另計，實報實銷或者由委託方安排。',liveTypeQ:'係邊一種現場創作呀？',
+kcat:{draw:'畫畫',design:'設計'},kcatQ:{draw:'想請阿多畫啲咩呀？',design:'想請阿多設計啲咩呀？'},
+curL:'貨幣',curNote:d=>`外幣只供參考${d?`（匯率更新 ${d}）`:'（參考臺灣銀行結帳匯率）'}，合約同付款以新台幣為準。`,
+buyQ:'大型現場創作完成之後，作品打算點安排呀？',buyNo:'唔買斷',buyNoH:'原作同著作權歸阿多',buyYesH:'原作同著作財產權歸委託方',
+toCheckout:'填好張單，送出查詢',toCheckoutH:'阿多會收到你嘅估價同備註',checkoutSay:'……請你填好張單，要求、參考資料或者想傾嘅嘢，都可以寫喺備註度。\n撳「送出查詢」就去到最後一步喇。',notePh:'要求、參考連結、想傾嘅嘢（可以唔填）',sendBtn:'送出查詢',
+sendSay:'最後一步喇！\n撳下面個掣，會打開已經填好嘅表格，喺嗰度撳「提交」，阿多就收到㗎喇。',sendA:'打開表格並提交',sendHint:'表格會喺新分頁打開，內容已經自動填好，撳「提交」就完成。',formMissing:'查詢表格仲準備緊，請你遲啲再嚟。',dlContractH:'Word 檔，簽約嗰陣用',editForm:'修改張單',backSend:'返去送出查詢',
+mixQ:n=>`呢 ${n} 張，每張要咩尺寸呀？\n請用 ＋／－ 慢慢分。`,mixLeft:n=>n?`仲有 ${n} 張未分`:'全部分好喇',
+perQ:'廣告打算登幾耐呀？',per:{m1:'1 個月',m3:'3 個月',m6:'6 個月',y1:'1 年'},boothTag:'包擺檔費 NT$5,000',dueEach:'每項嘅交稿日可以唔同。',dueSame:'全部同一日'})}
 const USE_K=[1,1.25,1.25,2,3,1,1.5],TERR_K=[1,1.5];
 const ISO='TW JP KR CN HK MO SG MY TH VN PH ID IN US CA MX BR AR CL CO PE GB IE FR DE IT ES PT NL BE LU CH AT DK SE NO FI IS PL CZ SK HU RO BG GR HR SI RS BA ME MK AL EE LV LT UA MD BY RU TR IL AE SA QA KW BH OM JO LB EG MA TN DZ ZA NG KE GH ET TZ UG AU NZ FJ PG MN KZ UZ KG TJ TM AF PK BD LK NP BT MM KH LA BN TL MV IR IQ SY YE CY MT MC LI AD SM VA CU DO JM HT PR TT BS BB BZ GT HN SV NI CR PA EC BO PY UY VE GY SR SN CI CM CD CG AO MZ ZW ZM MW MG MU RW BI SO SD SS LY NE ML BF TD GA GQ GN SL LR TG BJ MR GM GW CV ST SC KM DJ ER LS SZ BW NA GE AM AZ NC PF WS TO VU SB KI TV NR PW FM MH GL FO GI IM JE GG'.split(' ');
 const $=id=>document.getElementById(id);
@@ -1531,7 +1579,7 @@ function render(st){
     $('ok').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()};inp.focus({preventScroll:true});return;
   }
   if(st.country){
-    const TOP=['TW','JP','GB','FR','BE','US','KR','TH','MY'];
+    const TOP=[...(lang==='yue'?['HK']:[]),'TW','JP','GB','FR','BE','US','KR','TH','MY'];
     const names=ISO.map(c=>[c,cname(c),cname(c,'en')]).sort((a,b)=>a[1].localeCompare(b[1],LOC[lang]));
     ctl.innerHTML=`<div class="langs">${TOP.map(c=>`<button class="chip" type="button" data-c="${c}">${esc(cname(c))}</button>`).join('')}<button class="chip" type="button" id="other">${esc(l.notList)}</button></div>
     <div class="combo" id="cbox" hidden style="margin-top:12px"><input id="cty" list="ctyl" autocomplete="off" placeholder="${esc(l.countryPh)}" aria-label="${esc(l.terr[0])}"><datalist id="ctyl">${names.map(([c,n,e])=>`<option value="${esc(n)}"${lang!=='en'&&e!==n?` label="${esc(e)}"`:''}></option>`).join('')}</datalist><div class="num"><button class="chip go" type="button" id="ok">${esc(l.ok)} ▶</button></div></div>`;
@@ -1727,7 +1775,7 @@ $('cur').onchange=e=>{cur=e.target.value;try{localStorage.setItem('sdcur',cur)}c
 
 /* sound: chiptune loop and Moku's voice blips, synthesised with Web Audio */
 let AC=null,master=null,sndOn=true,bgmT=null,bgmStep=0,bgmNext=0;try{sndOn=localStorage.getItem('sd-snd')!=='off'}catch(_){}
-const SND_L={zh:['音效開','音效關'],en:['Sound on','Sound off'],ja:['サウンド オン','サウンド オフ'],nan:['聲音開','聲音關'],hak:['聲音開','聲音關'],fr:['Son activé','Son coupé'],de:['Ton an','Ton aus'],es:['Sonido activado','Sonido desactivado'],esl:['Sonido activado','Sonido desactivado']};
+const SND_L={zh:['音效開','音效關'],en:['Sound on','Sound off'],ja:['サウンド オン','サウンド オフ'],nan:['聲音開','聲音關'],hak:['聲音開','聲音關'],yue:['聲音開','聲音關'],fr:['Son activé','Son coupé'],de:['Ton an','Ton aus'],es:['Sonido activado','Sonido desactivado'],esl:['Sonido activado','Sonido desactivado']};
 function sndLabel(){const l=(SND_L[lang]||SND_L.zh);$('snd').textContent=(sndOn?'♪ ':'♪̸ ')+l[sndOn?0:1];$('snd').setAttribute('aria-pressed',String(sndOn))}
 function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination)}catch(_){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
 function tone(f,t,d,type,g){const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(master);o.start(t);o.stop(t+d+.02)}
