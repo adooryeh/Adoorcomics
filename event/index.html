@@ -182,5 +182,5 @@ $$('ui-carousel').forEach(c=>{const pg=c.querySelector('.pg'),n=c.querySelectorA
 const put=v=>{const m=(c.api&&c.api.getPageCount&&c.api.getPageCount())||n;pg.textContent=v+' / '+m;pg.parentNode.hidden=m<2};
 new IntersectionObserver(x=>{if(x[0].isIntersecting)setTimeout(()=>put((c.api&&c.api.getPage&&c.api.getPage())||1),200)}).observe(c);
 c.addEventListener('pagechange',e=>{put(e.detail.value);if(c===cat){cur=e.detail.value-1;fit();if(cat.getBoundingClientRect().top<0)cat.scrollIntoView()}})});
-}</script><script src="alive.js?2" defer></script>
+}</script><script src="alive.js?3" defer></script>
 </body></html>
