@@ -65,10 +65,10 @@ run('react',a=>{let w,h,U,V,U2,V2,k,kg,im;const c0=hex(PAPER),c1=hex('#4a2410');
 
 /* 5. birds over the original drawing: they keep to the sky */
 run('bird',a=>{let b,s;return{warm:60,reset(){s=a.W/820;b=Array.from({length:a.W<500?46:80},()=>({x:Math.random()*a.W*.5,y:a.H*(.06+Math.random()*.16),u:1+Math.random(),v:Math.random()-.5,p:Math.random()*6,z:.7+Math.random()*.6}))},
- step(){const top=a.H*.035,bot=a.H*.3,R=62*s+14;for(const i of b){let cx=0,cy=0,vx=0,vy=0,n=0,sx=0,sy=0;for(const j of b){if(i===j)continue;const dx=j.x-i.x,dy=j.y-i.y,d=dx*dx+dy*dy;if(d<R*R){cx+=dx;cy+=dy;vx+=j.u;vy+=j.v;n++;if(d<R*R*.09){sx-=dx;sy-=dy}}}
+ step(){const top=a.H*.11,bot=a.H*.22,R=62*s+14;for(const i of b){let cx=0,cy=0,vx=0,vy=0,n=0,sx=0,sy=0;for(const j of b){if(i===j)continue;const dx=j.x-i.x,dy=j.y-i.y,d=dx*dx+dy*dy;if(d<R*R){cx+=dx;cy+=dy;vx+=j.u;vy+=j.v;n++;if(d<R*R*.09){sx-=dx;sy-=dy}}}
    if(n){i.u+=cx/n*.0011+(vx/n-i.u)*.06+sx*.012;i.v+=cy/n*.0011+(vy/n-i.v)*.06+sy*.012}
    if(a.pt){const dx=i.x-a.pt[0],dy=i.y-a.pt[1],d=Math.hypot(dx,dy);if(d<110){i.u+=dx/d*.5;i.v+=dy/d*.5}}
-   if(i.y<top)i.v+=.09;if(i.y>bot)i.v-=.12;if(i.x<a.W*.14)i.u+=.2;if(i.x>a.W*.86)i.u-=.2;i.v+=(Math.random()-.5)*.05;
+   if(i.y<top)i.v+=(top-i.y)/a.H*8;if(i.y>bot)i.v-=(i.y-bot)/a.H*8;if(i.x<a.W*.17)i.u+=.1+(.17-i.x/a.W)*5;if(i.x>a.W*.83)i.u-=.1+(i.x/a.W-.83)*5;i.v+=(Math.random()-.5)*.05;
    const q=Math.hypot(i.u,i.v)||1,m=Math.max(1.1,Math.min(2.5,q))*(.6+s*.5)/q*q;const f=Math.max(1,Math.min(2.4,q))/q;i.u*=f;i.v*=f;i.x+=i.u*(.55+s*.6);i.y+=i.v*(.45+s*.4);i.p+=.2+.1*i.z}},
  draw(){const g=a.g;g.clearRect(0,0,a.W,a.H);g.strokeStyle=INK;g.lineCap='round';for(const i of b){const l=(5+6*s)*i.z,f=Math.sin(i.p)*.75,t=Math.atan2(i.v,Math.abs(i.u))*Math.sign(i.u)*.5;g.save();g.translate(i.x,i.y);g.rotate(t);g.lineWidth=(1.1+.9*s)*i.z;g.beginPath();g.moveTo(-l,-l*f*.8);g.quadraticCurveTo(-l*.45,-l*.35-l*f*.3,0,0);g.quadraticCurveTo(l*.45,-l*.35-l*f*.3,l,-l*f*.8);g.stroke();g.restore()}}}});
 
