@@ -264,5 +264,5 @@ F.forEach(f=>f.addEventListener('input',draw));
 ['#s0','#s1','#s2'].forEach(s=>$(s).addEventListener('click',e=>{const m=need();if(m)e.preventDefault();$('#msg').textContent=m||'已開啟郵件，請記得在郵件裡按「傳送」。'}));
 $('#cp').addEventListener('click',()=>{const m=need();if(m){$('#msg').textContent=m;return}navigator.clipboard.writeText(draw()).then(()=>$('#msg').textContent='訂購單已複製，請貼到郵件寄到 adoor.yeh@pm.me。',()=>$('#msg').textContent='無法複製，請改用郵件按鈕。')});
 $('#order').addEventListener('submit',e=>e.preventDefault());draw();
-}</script><script src="turn.js?2" defer></script><script src="../shaders/grow.js?2" defer></script>
+}</script><script src="turn.js?2" defer></script><script src="../shaders/grow.js?2"></script>
 </body></html>

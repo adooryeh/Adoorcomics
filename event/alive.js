@@ -2,11 +2,12 @@
    Units are poster pixels (1132 wide, 1080 wide). Runs only while on screen. */
 {
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function run(cv,U,make){const g=cv.getContext('2d');let W=0,m=make(),seen=false,raf=0,t0=0;
+function run(cv,U,make){const g=cv.getContext('2d');let W=0,Q=0,m=make(),seen=false,raf=0,t0=0;
  const draw=()=>{const k=cv.width/U;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(k,0,0,k,0,0);m.draw(g,cv.height/k)};
  const loop=t=>{raf=0;if(!seen||document.hidden||still)return;if(t-t0>14){t0=t;m.step();draw()}raf=requestAnimationFrame(loop)},go=()=>{if(!raf&&W)raf=requestAnimationFrame(loop)};
- const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||w===W)return;W=w;const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;draw();go()};
- new ResizeObserver(fit).observe(cv);new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()}).observe(cv);document.addEventListener('visibilitychange',go)}
+ const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||w===W&&h===Q)return;W=w;Q=h;const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;draw();go()};
+ new ResizeObserver(fit).observe(cv);new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()}).observe(cv);const wake=()=>{cancelAnimationFrame(raf);raf=0;fit();const b=cv.getBoundingClientRect();seen=b.width>0&&b.bottom>0&&b.top<innerHeight;go()};
+ document.addEventListener('visibilitychange',wake);addEventListener('pageshow',wake);addEventListener('load',wake);/* start again if the browser dropped the animation */setInterval(()=>{if(!still&&!document.hidden&&performance.now()-t0>900)wake()},1000)}
 
 const birds=document.querySelector('.birds'),smoke=document.querySelector('.smoke');
 if(birds)run(birds,1132,()=>{let t,dir=-1,x,y,v,B,rest;
