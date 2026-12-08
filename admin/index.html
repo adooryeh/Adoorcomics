@@ -34,7 +34,7 @@ ul{list-style:none;padding:0;margin:0}li{border-top:1px solid #111}li button{dis
 // post text -> DOM. No HTML is ever parsed, so a post cannot run code.
 const mk=(t,c,k)=>{const e=document.createElement(t);if(c)e.className=c;if(k)e.append(...[].concat(k));return e};
 const okUrl=u=>/^(https?:\/\/|mailto:|#|\/|[\w-]+\/)/i.test(u);
-const inl=s=>{const out=[],re=/\*\*(\S(?:.*?\S)?)\*\*(?!\*)|\*(?!\d)([^\s*](?:[^*]*[^\s*])?)\*|\[([^\]]+)\]\(([^\s()]+)\)/g;let i=0,m;while(m=re.exec(s)){if(m.index>i)out.push(s.slice(i,m.index));if(m[1])out.push(mk('b','',inl(m[1])));else if(m[2])out.push(mk('i','',inl(m[2])));else if(okUrl(m[4])){const a=mk('a','',inl(m[3]));a.href=m[4];out.push(a)}else out.push(m[0]);i=re.lastIndex}if(i<s.length)out.push(s.slice(i));return out};
+const inl=s=>{const out=[],re=/\*\*(\S(?:.*?\S)?)\*\*(?!\*)|\*(?!\d)([^\s*](?:[^*]*[^\s*])?)\*|\[([^\]]+)\]\(([^\s()]+)\)/g;let i=0,m;while(m=re.exec(s)){if(m.index>i)out.push(s.slice(i,m.index));if(m[1])out.push(mk('b','',inl(m[1])));else if(m[2])out.push(mk('i','',inl(m[2])));else if(okUrl(m[4])){const a=mk('a','',inl(m[3]));const u=m[4];a.href=/^(https?:|mailto:|\/)/i.test(u)?u:u[0]==='#'?'/'+u.slice(1)+'/':'/'+u;out.push(a)}else out.push(m[0]);i=re.lastIndex}if(i<s.length)out.push(s.slice(i));return out};
 const IMG=/^!\[(.*)\]\(([\w./-]+)\)$/;
 const pic=(p,src,alt,lazy)=>{const g=mk('img');if(lazy)g.loading='lazy';g.alt=alt;g.src=p(src);return g};
 const post=(p,src)=>{const a=mk('article','txt bp');a.append(mk('h1','c',[p.title||'（未命名）']),mk('p','c s',[[p.tags,p.date.replace(/-/g,'.')].filter(Boolean).join(' · ')]));
@@ -42,12 +42,22 @@ let para=[];const end=()=>{if(para.length){const q=mk('p');para.forEach((l,i)=>{
 for(const raw of p.body.split('\n')){const l=raw.trim(),m=IMG.exec(l);
 if(!l)end();else if(m){end();const z=mk('button','zoom');z.type='button';z.append(pic(src,m[2],m[1].replace(/\*/g,'')||p.title+' 照片',1));a.append(z);if(m[1])a.append(mk('p','c s',inl(m[1])))}
 else if(/^#{2,3} /.test(l)){end();const n=l.indexOf(' ');a.append(mk('h'+n,'',inl(l.slice(n+1))))}else para.push(l)}end();return a};
+// the files of the blog: list, sitemap, and one page per new or changed post. was -> now
+const pages=(was,now,tpl,all=was===now)=>{const S='https://adoorcomics.com/',q=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),out={},
+first=p=>p.body.split('\n').map(l=>IMG.exec(l.trim())).find(Boolean),
+make=(path,up,t,d,im,ld,body)=>{const H='<title>'+q(t)+'</title>\n<meta name="description" content="'+q(d)+'">\n<link rel="canonical" href="'+S+path+'">\n<meta property="og:type" content="'+(ld?'article':'website')+'"><meta property="og:site_name" content="SIDE DOOR"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="'+q(t)+'"><meta property="og:description" content="'+q(d)+'"><meta property="og:url" content="'+S+path+'"><meta property="og:image" content="'+S+im+'"><meta name="twitter:card" content="summary_large_image">'+(ld?'\n<script type="application/ld+json">'+JSON.stringify(ld).replace(/</g,'\\u003c')+'</'+'script>':'');
+out[path+'index.html']=tpl.split('{P}').join(up).replace('{{HEAD}}',()=>H).replace('{{BODY}}',()=>body)};
+for(const p of now)if(all||!was.some(x=>JSON.stringify(x)===JSON.stringify(p))){const path='blog/'+p.id+'/',m=first(p),im=m?m[2]:'img/og.jpg',w=p.body.split('\n').map(l=>l.trim()).filter(l=>l&&!IMG.test(l)&&!/^#{2,3} /.test(l)).join(' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*+/g,''),d=w.length>90?w.slice(0,89)+'…':w,b=mk('a','',['所有文章']);b.setAttribute('href','../');
+make(path,'../../',p.title+'｜阿多 Adoor Yeh',d,im,{'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,datePublished:p.date,inLanguage:'zh-Hant',image:S+im,url:S+path,author:{'@type':'Person','@id':S+'#adoor',name:'阿多 Adoor Yeh',url:S}},post(p,x=>'../../'+x).outerHTML+mk('p','c',b).outerHTML)}
+const li=now.map(x=>{const a=mk('a'),m=first(x);a.setAttribute('href',x.id+'/');if(m)a.append(pic(s=>'../'+s,m[2],'',1));a.append(mk('span','',[mk('b','',[x.title]),mk('small','',[x.date.replace(/-/g,'.')])]));return mk('li','',a)});
+make('blog/','../','Blog｜阿多 Adoor Yeh','漫畫家阿多的部落格：漫畫節採訪、駐村與創作筆記。','img/og.jpg',null,mk('h1','c',['Blog']).outerHTML+mk('ul','bls',li).outerHTML);
+out['blog/sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['blog/',...now.map(p=>'blog/'+p.id+'/')].map(u=>'<url><loc>'+S+u+'</loc></url>\n').join('')+'</urlset>\n';return out};
 const $=s=>document.querySelector(s),API='https://api.github.com/repos/adooryeh/Adoorcomics/';let tok='',posts=[],cur=null,old=null,busy=false,st;
 const say=(m,ms)=>{clearTimeout(st);$('#say').textContent=m;if(ms)st=setTimeout(()=>$('#say').textContent='',ms)};
 const gh=async(p,o={})=>{let r;try{r=await fetch(API+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+tok,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})}catch(e){throw Error('連不上 GitHub，請檢查網路。')}
 if(!r.ok){const e=Error({401:'金鑰不正確或已過期。',403:'金鑰沒有寫入權限，請確認 Contents 設為 Read and write。',404:'金鑰看不到網站檔案，請確認有選到 Adoorcomics。'}[r.status]||'GitHub 回報錯誤（'+r.status+'），請稍後再試。');e.status=r.status;throw e}return o.raw?r.text():r.json()};
 const send=(p,b,m='POST')=>gh(p,{method:m,body:JSON.stringify(b)});
-const getPosts=async ref=>JSON.parse(await gh('contents/blog/posts.json?ref='+ref,{raw:1}));
+const getPosts=async ref=>JSON.parse(await gh('contents/blog/posts.json?ref='+ref,{raw:1})),getTpl=ref=>gh('contents/admin/page.tpl?ref='+ref,{raw:1});
 // drafts on this device
 const idb=new Promise((ok,no)=>{const r=indexedDB.open('sd-blog',1);r.onupgradeneeded=()=>r.result.createObjectStore('d',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});idb.catch(()=>{});
 const db=async(m,f)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction('d',m),r=f(t.objectStore('d'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})};
@@ -82,7 +92,8 @@ const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.resu
 const commit=async(msg,change,imgs={})=>{const add=[];let n=0;const ks=Object.keys(imgs);for(const p of ks){say('上傳照片 '+(++n)+' / '+ks.length);add.push({path:p,mode:'100644',type:'blob',sha:(await send('git/blobs',{content:await b64(imgs[p]),encoding:'base64'})).sha})}
 say('發佈中…');for(let k=0;;k++){const h=(await gh('git/ref/heads/main')).object.sha,was=await getPosts(h),now=change(was.slice()).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
 const keep=new Set(now.flatMap(p=>pics(p.body))),gone=[...new Set(was.flatMap(p=>pics(p.body)))].filter(p=>p.startsWith('blog/img/')&&!keep.has(p));
-const base=(await gh('git/commits/'+h)).tree.sha,tree=await send('git/trees',{base_tree:base,tree:[{path:'blog/posts.json',mode:'100644',type:'blob',content:JSON.stringify(now,null,1)+'\n'},...add,...gone.map(path=>({path,mode:'100644',type:'blob',sha:null}))]});
+const web=Object.entries(pages(was,now,await getTpl(h),false)).map(([path,content])=>({path,mode:'100644',type:'blob',content}));for(const p of was)if(!now.some(x=>x.id===p.id))gone.push('blog/'+p.id+'/index.html');
+const base=(await gh('git/commits/'+h)).tree.sha,tree=await send('git/trees',{base_tree:base,tree:[{path:'blog/posts.json',mode:'100644',type:'blob',content:JSON.stringify(now,null,1)+'\n'},...web,...add,...gone.map(path=>({path,mode:'100644',type:'blob',sha:null}))]});
 const c=await send('git/commits',{message:msg,tree:tree.sha,parents:[h]});try{await send('git/refs/heads/main',{sha:c.sha,force:false},'PATCH');posts=now;return}catch(e){if(k>2||![409,422].includes(e.status))throw e}}};
 const run=async f=>{if(busy)return;busy=true;document.querySelectorAll('#edit button,#edit input,#edit textarea,#login button').forEach(b=>b.disabled=true);try{await f()}catch(e){say(e.message||'發生錯誤，請再試一次。')}finally{busy=false;document.querySelectorAll('#edit button,#edit input,#edit textarea,#login button').forEach(b=>b.disabled=false)}};
 const forget=id=>db('readwrite',s=>s.delete(id)).catch(()=>{});
