@@ -145,6 +145,8 @@ ui-timeline{display:block;margin:18px 0 10px}ui-timeline-item{display:grid;grid-
 #cat img[data-o]{filter:none!important}
 /* cloth page: photos print straight on white, no dot pattern or blending underneath */
 #cat .ph:not(.word){background:#fdfcf7}#cat .ph:not(.word) img{mix-blend-mode:normal}#cat .ph.ven img{object-fit:contain;padding:5%;box-sizing:border-box}
+/* a small forest along the foot of the page */
+footer{padding-bottom:18px}.wood canvas{display:block;width:100%;height:clamp(110px,13vw,170px);cursor:pointer;touch-action:pan-y}
 </style></head><body>
 <header><a class="logo" href="../"><img width="658" height="75" src="../img/logo.png" alt="＞－SIDE DOOR－＞"></a>
 <ui-navigation-menu class="mn" aria-label="主選單"><ui-navigation-menu-list><ui-navigation-menu-item data-k value="d"><ui-navigation-menu-link><a href="../goods/" aria-current="page">大伐木</a></ui-navigation-menu-link></ui-navigation-menu-item><ui-navigation-menu-item value="w"><ui-navigation-menu-trigger><button type="button">Work</button></ui-navigation-menu-trigger><ui-navigation-menu-content keep-mounted hidden><ul><li><ui-navigation-menu-link><a href="../work/">漫畫與插畫</a></ui-navigation-menu-link></li><li><ui-navigation-menu-link><a href="../exhibit/">展覽紀錄</a></ui-navigation-menu-link></li><li><ui-navigation-menu-link><a href="../taskunmudaan/">一起走 taskun mudaan</a></ui-navigation-menu-link></li></ul></ui-navigation-menu-content></ui-navigation-menu-item><ui-navigation-menu-item value="e"><ui-navigation-menu-link><a href="../event/">Event</a></ui-navigation-menu-link></ui-navigation-menu-item><ui-navigation-menu-item value="q"><ui-navigation-menu-link><a href="../commission/">Quotation</a></ui-navigation-menu-link></ui-navigation-menu-item><ui-navigation-menu-item value="a"><ui-navigation-menu-trigger><button type="button">About</button></ui-navigation-menu-trigger><ui-navigation-menu-content keep-mounted hidden><ul><li><ui-navigation-menu-link><a href="../about/">關於阿多</a></ui-navigation-menu-link></li><li><ui-navigation-menu-link><a href="../blog/">Blog</a></ui-navigation-menu-link></li></ul></ui-navigation-menu-content></ui-navigation-menu-item><ui-navigation-menu-item value="l"><ui-navigation-menu-trigger><button type="button">EN / FR</button></ui-navigation-menu-trigger><ui-navigation-menu-content keep-mounted hidden><ul><li><ui-navigation-menu-link><a href="../en/" lang="en" hreflang="en">English</a></ui-navigation-menu-link></li><li><ui-navigation-menu-link><a href="../fr/" lang="fr" hreflang="fr">Français</a></ui-navigation-menu-link></li></ul></ui-navigation-menu-content></ui-navigation-menu-item></ui-navigation-menu-list></ui-navigation-menu></header>
@@ -206,6 +208,7 @@ ui-timeline{display:block;margin:18px 0 10px}ui-timeline-item{display:grid;grid-
 <button type="button" class="cart" id="cart" hidden></button></section>
 </main>
 <footer>© 2010-2026 Adoor Yeh All Rights Reserved</footer>
+<div class="wood" data-g="tree" data-row><canvas role="img" aria-label="一小排會生長的樹，點一下就倒，再長出次生林"></canvas></div>
 <ui-dialog id="zoom"><ui-dialog-backdrop></ui-dialog-backdrop><ui-dialog-content aria-label="放大圖片" hidden><img id="big" alt=""><div class="zb"><button type="button" class="x zm" id="zp" aria-label="上一張">←</button><span class="zm" id="zn" aria-live="polite"></span><button type="button" class="x zm" id="zx" aria-label="下一張">→</button><ui-dialog-close><button type="button" class="x">關閉</button></ui-dialog-close></div></ui-dialog-content></ui-dialog>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -261,5 +264,5 @@ F.forEach(f=>f.addEventListener('input',draw));
 ['#s0','#s1','#s2'].forEach(s=>$(s).addEventListener('click',e=>{const m=need();if(m)e.preventDefault();$('#msg').textContent=m||'已開啟郵件，請記得在郵件裡按「傳送」。'}));
 $('#cp').addEventListener('click',()=>{const m=need();if(m){$('#msg').textContent=m;return}navigator.clipboard.writeText(draw()).then(()=>$('#msg').textContent='訂購單已複製，請貼到郵件寄到 adoor.yeh@pm.me。',()=>$('#msg').textContent='無法複製，請改用郵件按鈕。')});
 $('#order').addEventListener('submit',e=>e.preventDefault());draw();
-}</script><script src="turn.js?2" defer></script>
+}</script><script src="turn.js?2" defer></script><script src="../shaders/grow.js?2" defer></script>
 </body></html>
