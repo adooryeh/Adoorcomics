@@ -93,7 +93,15 @@ button{font:inherit;color:inherit}
 .chip{overflow-wrap:anywhere;text-align:center}
 .num{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .num input{width:7em;font:16px var(--px);padding:10px;border:4px solid var(--bone);background:var(--field);color:var(--gold)}
-.num #due{width:auto}
+.num #due,.dues .num input{width:auto}
+.dues{border-top:2px solid var(--ink);margin-bottom:14px}
+.drow{border-bottom:1px solid var(--line);padding:10px 0}
+.drow p{margin:0 0 8px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.drow label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.drow .num input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--ink)}
+.drow input:disabled{opacity:.35}
+.drow small{display:block;margin-top:6px;font-size:14px;color:var(--mute)}.drow small:empty{display:none}.drow small.hot{color:var(--gold);font-weight:700}
+.receipt .rd{margin:0;padding:0 0 6px;font-size:13px;color:var(--mute);border-bottom:1px dotted var(--line)}.receipt .r:has(+.rd){border-bottom:0;padding-bottom:0}
 .num input:focus-visible{outline:4px solid var(--gold);outline-offset:0}
 .chip{min-height:44px;padding:6px 12px;border:4px solid var(--bone);background:transparent;color:var(--bone);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
 .chip:hover,.chip:focus-visible{background:var(--bone);color:var(--win);outline:none}
@@ -1389,6 +1397,8 @@ for(const k in T){const t=T[k],n=m[k]||m.en,cjk=['zh','ja','nan','hak'].includes
 {const d={zh:'多頁有優惠：4 頁起 95 折，8 頁起 9 折，16 頁起 85 折。',nan:'濟頁有優待：4 頁起 95 拍，8 頁起 9 拍，16 頁起 85 拍。',hak:'多頁有優待：4 頁起 95 折，8 頁起 9 折，16 頁起 85 折。',en:'Multi-page discount: 5% off from 4 pages, 10% from 8, 15% from 16.',ja:'複数ページ割引：4ページから5%、8ページから10%、16ページから15%引き。',fr:'Remise multipage : 5 % dès 4 pages, 10 % dès 8, 15 % dès 16.',de:'Seitenrabatt: 5 % ab 4 Seiten, 10 % ab 8, 15 % ab 16.',es:'Descuento por páginas: 5 % desde 4, 10 % desde 8 y 15 % desde 16.'};
 for(const k in T)T[k].qty={...T[k].qty,comic:T[k].qty.comic+'\n'+(d[k]||(k.startsWith('es')?d.es:d.en))}}
 
+{const d={zh:['每一項的交期可以不一樣。','全部同一天'],nan:['逐項的交期會使無仝。\u0001Ta̍k hāng ê kau-kî ē-sái bô-kâng.\u0002','攏仝一工'],hak:['每項个交期做得無共樣。','全部共一日'],ja:['一件ごとに納期を変えてもよかど。','ぜんぶ同じ日'],en:['Each item can have its own date.','Same date for all'],fr:['Chaque élément peut avoir sa propre date.','Même date pour tout'],de:['Jeder Auftrag kann einen eigenen Termin haben.','Alle am selben Tag'],es:['Cada encargo puede tener su propia fecha.','Misma fecha para todo']};
+for(const k in T)[T[k].dueEach,T[k].dueSame]=d[k]||(k.startsWith('es')?d.es:d.en)}
 const USE_K=[1,1.25,1.25,2,3,1,1.5],TERR_K=[1,1.5];
 const ISO='TW JP KR CN HK MO SG MY TH VN PH ID IN US CA MX BR AR CL CO PE GB IE FR DE IT ES PT NL BE LU CH AT DK SE NO FI IS PL CZ SK HU RO BG GR HR SI RS BA ME MK AL EE LV LT UA MD BY RU TR IL AE SA QA KW BH OM JO LB EG MA TN DZ ZA NG KE GH ET TZ UG AU NZ FJ PG MN KZ UZ KG TJ TM AF PK BD LK NP BT MM KH LA BN TL MV IR IQ SY YE CY MT MC LI AD SM VA CU DO JM HT PR TT BS BB BZ GT HN SV NI CR PA EC BO PY UY VE GY SR SN CI CM CD CG AO MZ ZW ZM MW MG MU RW BI SO SD SS LY NE ML BF TD GA GQ GN SL LR TG BJ MR GM GW CV ST SC KM DJ ER LS SZ BW NA GE AM AZ NC PF WS TO VU SB KI TV NR PW FM MH GL FO GI IM JE GG'.split(' ');
 const $=id=>document.getElementById(id);
@@ -1397,14 +1407,25 @@ const money=n=>{const s=Math.round(n).toLocaleString('en-US');return lang==='de'
 const nt=n=>`NT$${money(n)}`;
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const up100=x=>Math.ceil(Math.round(x)/100)*100;
-let lang=null,cart=[],draft={},due=null,step='lang',hist=[],lastItem=null,client={},downloads=null;
+let lang=null,cart=[],draft={},step='lang',hist=[],lastItem=null,client={},downloads=null;
 const L=()=>T[lang||'zh'];
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseD=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 function dateLabel(s,l=lang){const d=parseD(s),o={month:'long',day:'numeric'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';try{return new Intl.DateTimeFormat(LOC[l],o).format(d)}catch(_){return s}}
-const dueLabel=(l=lang)=>due==='none'?T[l].noDue:due?dateLabel(due,l):null;
+/* 每個項目各有交期 it.due：日期、'none'（不設期限）或未選 */
+const dueOf=(it,l=lang)=>it.due==='none'?T[l].noDue:it.due?dateLabel(it.due,l):null;
+const dueSet=()=>cart.length>0&&cart.every(it=>it.due);
+const dueMixed=()=>new Set(cart.map(it=>it.due)).size>1;
+function dueLabel(){if(!dueMixed())return dueOf(cart[0]);const d=cart.map(it=>it.due).filter(x=>x&&x!=='none').sort(),a=d[0],b=d[d.length-1];return[a===b?dateLabel(a):dateLabel(a)+' – '+dateLabel(b),cart.some(it=>it.due==='none')?L().noDue:''].filter(Boolean).join(' / ')}
+/* 先交的先做：某項的緊迫度＝該日以前要交的全部工時 ÷ 該日以前可用工時 */
+function loadOf(list,it){if(!it.due||it.due==='none')return 0;const a=hoursUntil(it.due),h=list.reduce((x,y)=>x+(y.due&&y.due!=='none'&&y.due<=it.due?itemDays(y):0),0);return a>0?h/a:Infinity}
+const rushOf=r=>r<=1+1e-9?0:r<=1.25?.25:r<=1.5?.5:null;
+/* 把太趕的項目往後移到做得完的日子；k＝容許的緊迫度 */
+function relax(list,k){const c=list.map(it=>({...it}));let h=0;c.filter(it=>it.due&&it.due!=='none').sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0).forEach(it=>{h+=itemDays(it);const f=finishDay(h/k);if(f>it.due)it.due=f});return c}
+const dueMoves=c=>c.map((it,i)=>it.due===cart[i].due?'':(cart.length>1?`${i+1}. `:'')+dueOf(it)).filter(Boolean).join(' / ');
+const dueTag=(it,r,l=lang)=>[`${T[l].due} ${dueOf(it,l)}`,r?`${T[l].rush} +${r*100}%`:''].filter(Boolean).join(T[l].sep||' · ');
 const fmtDays=(h,l=lang)=>T[l].hours(Math.round(h*2)/2);
 const regionNames={};
 function cname(code,l=lang){const loc=LOC[l];try{regionNames[loc]=regionNames[loc]||new Intl.DisplayNames([loc],{type:'region'});return regionNames[loc].of(code)}catch(_){return code}}
@@ -1419,9 +1440,9 @@ function desc(it,l=lang){const t=T[l];return[t.kind[it.kind]+' '+t.qtyFmt(it.qty
 function totals(list){
   const D=list.reduce((a,it)=>a+itemDays(it),0),base=list.reduce((a,it)=>a+itemBase(it),0);
   const disc=D>=1040?.15:D>=520?.1:D>=176?.05:0;
-  const avail=due&&due!=='none'?hoursUntil(due):Infinity,r=avail>0?D/avail:Infinity;
-  const rush=r<=1?0:r<=1.25?.25:r<=1.5?.5:null;
-  const twd=up100(base*(1-disc)*(1+(rush||0)));return{D,disc,rush,twd,fin:list.length?finishDay(D):null};
+  const rates=list.map(it=>rushOf(loadOf(list,it))),rush=rates.includes(null)?null:Math.max(0,...rates),split=new Set(rates).size>1;
+  const twd=up100(list.reduce((a,it,i)=>a+itemBase(it)*(1+(rates[i]||0)),0)*(1-disc)),rushAmt=twd-up100(base*(1-disc));
+  return{D,disc,rush,rates,split,rushTxt:rush?(split?`+${nt(rushAmt)}`:`+${rush*100}%`):'',twd,fin:list.length?finishDay(D):null};
 }
 function dep(twd){return twd>100000?['1/4',up100(twd/4)]:['1/2',up100(twd/2)]}
 
@@ -1451,9 +1472,11 @@ function steps(){
     terr:{say:l.terrQ,opts:l.terr.map((x,i)=>[x,l.terrH[i],async()=>{draft.terr=i;if(i===0)return'country';return commit()}])},
     country:{say:l.countryQ,country:true},
     added:{say:lastItem?l.added(desc(lastItem),nt(itemBase(lastItem))):'',opts:[[l.addMore,l.toOpts,()=>'menu'],[l.checkoutNow,l.checkoutNowH,()=>'time']]},
-    time:cart.length?{say:(()=>{const p=l.time(cart.length,fmtDays(t.D),dateLabel(t.fin)).split('\n');p.splice(p.length-1,0,l.eoy);return p.join('\n')})(),date:true}:{say:l.empty,opts:[[l.toOpts,'',()=>'menu']]},
-    tooFast:(()=>{const n=finishDay(t.D),r=finishDay(t.D/1.5);return{say:due&&due!=='none'?l.tooFast(dueLabel(),fmtDays(t.D)):'',
-      opts:[...(r<n?[[dateLabel(r),l.rushH,()=>{due=r;return'done'}]]:[]),[dateLabel(n),l.normalH,()=>{due=n;return'done'}],[l.pickOther,'',()=>'time'],[l.noDue,'',()=>{due='none';return'done'}]]}})(),
+    time:cart.length?{say:(()=>{const p=l.time(cart.length,fmtDays(t.D),dateLabel(t.fin)).split('\n');p.splice(p.length-1,0,l.eoy);if(cart.length>1)p.push(l.dueEach);return p.join('\n')})(),date:true}:{say:l.empty,opts:[[l.toOpts,'',()=>'menu']]},
+    tooFast:(()=>{const bad=cart.filter((it,i)=>t.rates[i]===null).sort((a,b)=>a.due<b.due?-1:1)[0];if(!bad)return{say:'',opts:[]};
+      const r=relax(cart,1.5),n=relax(cart,1),set=c=>()=>{cart=c;return'done'},non=cart.map((it,i)=>t.rates[i]===null?{...it,due:'none'}:it);
+      return{say:l.tooFast(dueOf(bad),fmtDays(t.D)),
+      opts:[...(dueMoves(r)!==dueMoves(n)?[[dueMoves(r),l.rushH,set(r)]]:[]),[dueMoves(n),l.normalH,set(n)],[l.pickOther,'',()=>'time'],[l.noDue,cart.length>1?cart.map((it,i)=>t.rates[i]===null?`${i+1}`:'').filter(Boolean).join(', '):'',set(non)]]}})(),
     done:{receipt:true,say:l.done(cart.length,nt(t.twd),dep(t.twd)[0]),
       opts:[[l.toCheckout,l.toCheckoutH,()=>'contract'],[l.backAdd,'',()=>'menu']]},
     contract:{say:l.checkoutSay,contract:true},
@@ -1537,12 +1560,26 @@ function render(st){
     if(u)$('sendA').focus({preventScroll:true});return;
   }
   if(st.date){
-    const t=totals(cart);
-    ctl.innerHTML=`<div class="num"><input id="due" type="date" min="${tomorrow()}" value="${due&&due!=='none'?due:t.fin}" aria-label="${esc(l.dueAria)}"><button class="chip go" type="button" id="ok">${esc(l.ok)} ▶</button><button class="chip" type="button" id="nodue">${esc(l.noDue)}</button></div>`;
-    const inp=$('due');
-    const ok=()=>{const v=inp.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||v<tomorrow()){$('err').textContent=l.dateErr;return}due=v;go(totals(cart).rush===null?'tooFast':'done')};
-    $('ok').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()};$('nodue').onclick=()=>{due='none';go('done')};
-    inp.focus({preventScroll:true});return;
+    const many=cart.length>1,c=cart.map(it=>({...it}));
+    let h=c.reduce((a,it)=>a+(it.due&&it.due!=='none'?itemDays(it):0),0);c.forEach(it=>{if(!it.due){h+=itemDays(it);it.due=finishDay(h)}});
+    const good=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&v>=tomorrow();
+    const save=()=>{cart=c.map(it=>({...it}));go(totals(cart).rush===null?'tooFast':'done')};
+    if(!many){
+      const it=c[0];
+      ctl.innerHTML=`<div class="num"><input id="due" type="date" min="${tomorrow()}" value="${it.due==='none'?finishDay(itemDays(it)):it.due}" aria-label="${esc(l.dueAria)}"><button class="chip go" type="button" id="ok">${esc(l.ok)} ▶</button><button class="chip" type="button" id="nodue">${esc(l.noDue)}</button></div>`;
+      const inp=$('due'),ok=()=>{if(!good(inp.value)){$('err').textContent=l.dateErr;return}it.due=inp.value;save()};
+      $('ok').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()};$('nodue').onclick=()=>{it.due='none';save()};
+      inp.focus({preventScroll:true});return;
+    }
+    const last=c.map(it=>it.due==='none'?finishDay(totals(c).D):it.due);
+    ctl.innerHTML=`<div class="dues">${c.map((it,i)=>`<div class="drow" role="group" aria-label="${esc(desc(it))}"><p>${i+1}. ${esc(desc(it))}</p><div class="num"><input type="date" data-i="${i}" min="${tomorrow()}" value="${last[i]}" aria-label="${esc(l.dueAria)} ${i+1}"><label><input type="checkbox" data-n="${i}">${esc(l.noDue)}</label></div><small aria-live="polite"></small></div>`).join('')}</div><div class="num"><button class="chip go" type="button" id="ok">${esc(l.ok)} ▶</button><button class="chip" type="button" id="same">${esc(l.dueSame)}</button></div>`;
+    const ds=[...ctl.querySelectorAll('[data-i]')],ns=[...ctl.querySelectorAll('[data-n]')],hs=[...ctl.querySelectorAll('.drow small')];
+    const read=()=>{c.forEach((it,i)=>{ds[i].disabled=ns[i].checked;it.due=ns[i].checked?'none':good(ds[i].value)?ds[i].value:null});const r=totals(c).rates;
+      hs.forEach((e,i)=>{e.textContent=!c[i].due?l.dateErr:c[i].due==='none'?'':r[i]===null?l.tooTight:r[i]?`${l.rush} +${r[i]*100}%`:l.normalH;e.className=r[i]===0&&c[i].due?'':'hot'})};
+    c.forEach((it,i)=>{ns[i].checked=it.due==='none'});ds.concat(ns).forEach(e=>e.oninput=()=>{$('err').textContent='';read()});
+    $('same').onclick=()=>{const d=ds.filter((e,i)=>!ns[i].checked&&good(e.value)).map(e=>e.value).sort().pop();if(d)ds.forEach((e,i)=>{if(!ns[i].checked)e.value=d});read()};
+    $('ok').onclick=()=>{read();const b=c.findIndex(it=>!it.due);if(b>=0){$('err').textContent=l.dateErr;ds[b].focus();return}save()};
+    read();ds[0].focus({preventScroll:true});return;
   }
   if(st.mix){
     const keys=DET.illus,q=draft.qty,m={};const ok0=draft.mix&&keys.reduce((x,k)=>x+(draft.mix[k]||0),0)===q;keys.forEach(k=>m[k]=ok0?draft.mix[k]||0:0);if(!ok0)m.a4i=q;
@@ -1566,13 +1603,14 @@ function render(st){
   const box=opts(st.opts);if(st.receipt)box.classList.add('big');ctl.append(box);const first=box.querySelector('button');if(first)first.focus({preventScroll:true});
 }
 function ctx(langs,no){
-  const t=totals(cart),[frac,dv]=dep(t.twd),o={no,c:client,total:money(t.twd),disc:t.disc?t.disc*100:0,rush:t.rush?t.rush*100:0,frac,dep:money(dv),bal:money(t.twd-dv),draft:P.draftDays,travel:cart.some(it=>it.abroad),buy:cart.map((it,i)=>it.buyout?i+1:0).filter(Boolean),items:{},uses:{},terrs:{},due:{},today:{}};
+  const t=totals(cart),[frac,dv]=dep(t.twd),o={no,c:client,total:money(t.twd),disc:t.disc?t.disc*100:0,rush:t.rush&&!t.split?t.rush*100:0,frac,dep:money(dv),bal:money(t.twd-dv),draft:P.draftDays,travel:cart.some(it=>it.abroad),buy:cart.map((it,i)=>it.buyout?i+1:0).filter(Boolean),items:{},uses:{},terrs:{},due:{},today:{}};
   for(const cl of langs){
     const tl=cl==='zh'&&(lang==='nan'||lang==='hak')?'zh':cl,sep=T[tl].comma;
-    o.items[cl]=cart.map(it=>({d:desc(it,tl),p:money(itemBase(it))}));
+    o.items[cl]=cart.map((it,i)=>({d:desc(it,tl)+(t.split&&t.rates[i]?`${T[tl].sep||' · '}${T[tl].rush} +${t.rates[i]*100}%`:''),p:money(itemBase(it))}));
     o.uses[cl]=[...new Set(cart.map(it=>it.useCustom||T[tl].use[it.use]))].join(sep);
     o.terrs[cl]=[...new Set(cart.map(it=>terrLabel(it,tl)).filter(Boolean))].join(sep)||'—';
-    o.due[cl]=due&&due!=='none'?dateLabel(due,tl):'';
+    if(!dueMixed())o.due[cl]=cart[0]&&cart[0].due&&cart[0].due!=='none'?dateLabel(cart[0].due,tl):'';
+    else{const a=CP[cl].due('\u0000'),k=a.indexOf('\u0000'),e=CP[cl].due(''),tba=e.slice(k,e.length-(a.length-k-1));o.due[cl]=cart.map((it,i)=>`(${i+1}) ${it.due&&it.due!=='none'?dateLabel(it.due,tl):tba}`).join(['zh','ja'].includes(cl)?'；':'; ')}
     o.today[cl]=dateLabel(ymd(new Date()),tl);
   }
   return o;
@@ -1585,7 +1623,7 @@ function applyLang(){
 function draw(){if(lang)fillCur();
   const t=totals(cart),l=L();
   const unitLine=it=>it.kind==='comic'&&pageOff(it.qty||0)?`<div class="who">${esc(l.unitP)} ${nt(itemBase(it)/it.qty)}${l.sep||' · '}-${Math.round(pageOff(it.qty)*100)}%</div>`:BULK.includes(it.kind)&&it.qty>1?`<div class="who">${esc(l.unitP)} ${nt(up100(itemBase(it)/it.qty))}</div>`:'';
-  const lis=cart.map(it=>`<li><div><div class="what">${esc(desc(it))}</div>${unitLine(it)}</div><div class="sub">${nt(itemBase(it))}</div><button class="x" type="button" data-del="${esc(it.id)}" aria-label="${esc(l.del)}">×</button></li>`);
+  const lis=cart.map((it,i)=>`<li><div><div class="what">${esc(desc(it))}</div>${unitLine(it)}${cart.length>1&&it.due?`<div class="who">${esc(dueTag(it,t.rates[i]))}</div>`:''}</div><div class="sub">${nt(itemBase(it))}</div><button class="x" type="button" data-del="${esc(it.id)}" aria-label="${esc(l.del)}">×</button></li>`);
   const composing=draft.kind&&draft.qty&&['qty','detail','sizeCat','size','sizeC','terr','country'].includes(step);
   if(composing)lis.push(`<li class="draft"><div><div class="who">${esc(l.composing)}</div><div class="what">${esc(desc(draft))}</div></div><div class="sub">${nt(itemBase(draft))}</div><span></span></li>`);
   const ok=cart.length&&t.rush!==null;
@@ -1593,10 +1631,10 @@ function draw(){if(lang)fillCur();
   <dl class="rows">
   <dt>${esc(l.finish)}</dt><dd class="${cart.length?'':'wait'}">${t.fin?esc(dateLabel(t.fin)):'—'}</dd>
   <dt>${esc(l.disc)}</dt><dd>${cart.length?(t.disc?`-${t.disc*100}%`:esc(l.none)):'—'}</dd>
-  <dt>${esc(l.due)}</dt><dd class="${due?'':'wait'}">${due?esc(dueLabel()):esc(l.atCheckout)}</dd>
-  <dt>${esc(l.rush)}</dt><dd>${cart.length&&due?(t.rush===null?esc(l.tooTight):t.rush?`+${t.rush*100}%`:esc(l.none)):'—'}</dd>
+  <dt>${esc(l.due)}</dt><dd class="${dueSet()?'':'wait'}">${dueSet()?esc(dueLabel()):esc(l.atCheckout)}</dd>
+  <dt>${esc(l.rush)}</dt><dd>${dueSet()?(t.rush===null?esc(l.tooTight):t.rush?t.rushTxt:esc(l.none)):'—'}</dd>
   <dt>${esc(l.dep)}</dt><dd>${ok?`${dep(t.twd)[0]}${l.sep}${nt(dep(t.twd)[1])}`:'—'}</dd></dl>`;
-  $('card').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==b.dataset.del);draw()});
+  $('card').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==b.dataset.del);if(['time','tooFast','done'].includes(step))go(step==='done'&&cart.length&&totals(cart).rush!==null?'done':'time',false);else draw()});
   $('twd').textContent=ok?nt(t.twd):'NT$ —';
   $('gbp').textContent=ok?`${l.approx} ${fx(t.twd)}`:'—';$('curNote').textContent=l.curNote(RATE_SRC);
   $('bartwd').textContent=ok?nt(t.twd):'NT$ —';
@@ -1607,8 +1645,8 @@ function draw(){if(lang)fillCur();
 }
 function receipt(){const t=totals(cart),l=L(),s=l.sum,[fr,dv]=dep(t.twd);
   const row=(a,b,c='')=>`<div class="r ${c}"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
-  return `<div class="receipt" role="group" aria-label="${esc(s.t)}"><p class="rt">${esc(s.t)}</p>${cart.map((it,i)=>row(`${i+1}. ${desc(it)}`,nt(itemBase(it)),'it')).join('')}${row(s.due,due?dueLabel():s.undecided)}${t.disc?row(s.disc,`-${t.disc*100}%`):''}${t.rush?row(s.rush,`+${t.rush*100}%`):''}${row(s.total,nt(t.twd),'tot')}<p class="fx">${esc(l.approx)} ${esc(fx(t.twd))}</p>${row(`${s.dep} ${fr}`,nt(dv),'dep')}</div>`}
-function text(){const t=totals(cart),l=L(),s=l.sum;return[s.t,...cart.map((it,i)=>`${i+1}. ${desc(it)}${l.comma}${nt(itemBase(it))}`),`${s.due}: ${due?dueLabel():s.undecided}`,t.disc?`${s.disc}: -${t.disc*100}%`:'',t.rush?`${s.rush}: +${t.rush*100}%`:'',`${s.total}: ${nt(t.twd)} (${l.approx} ${fx(t.twd)})`,`${s.dep} ${dep(t.twd)[0]}: ${nt(dep(t.twd)[1])}`,s.foot].filter(Boolean).join('\n')}
+  return `<div class="receipt" role="group" aria-label="${esc(s.t)}"><p class="rt">${esc(s.t)}</p>${cart.map((it,i)=>row(`${i+1}. ${desc(it)}`,nt(itemBase(it)),'it')+(dueMixed()&&it.due?`<p class="rd">${esc(dueTag(it,t.rates[i]))}</p>`:'')).join('')}${dueMixed()?'':row(s.due,dueSet()?dueLabel():s.undecided)}${t.disc?row(s.disc,`-${t.disc*100}%`):''}${t.rush?row(s.rush,t.rushTxt):''}${row(s.total,nt(t.twd),'tot')}<p class="fx">${esc(l.approx)} ${esc(fx(t.twd))}</p>${row(`${s.dep} ${fr}`,nt(dv),'dep')}</div>`}
+function text(){const t=totals(cart),l=L(),s=l.sum;return[s.t,...cart.map((it,i)=>`${i+1}. ${desc(it)}${l.comma}${nt(itemBase(it))}${dueMixed()&&it.due?l.comma+dueTag(it,t.rates[i]):''}`),dueMixed()?'':`${s.due}: ${dueSet()?dueLabel():s.undecided}`,t.disc?`${s.disc}: -${t.disc*100}%`:'',t.rush?`${s.rush}: ${t.rushTxt}`:'',`${s.total}: ${nt(t.twd)} (${l.approx} ${fx(t.twd)})`,`${s.dep} ${dep(t.twd)[0]}: ${nt(dep(t.twd)[1])}`,s.foot].filter(Boolean).join('\n')}
 async function exportContract(){const l=L();
   const dl=downloads||(window.claude&&window.claude.use?await window.claude.use('downloads').catch(()=>null):null);
   const langs=CONTRACT_LANGS[lang],no='SD-'+ymd(new Date()).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
