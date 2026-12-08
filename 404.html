@@ -103,17 +103,18 @@ ui-timeline{display:block;margin:18px 0 10px}ui-timeline-item{display:grid;grid-
 <main>
 <style>
 body{overflow-x:clip}
-.n4{width:100vw;margin:0 calc(50% - 50vw) 26px;container-type:inline-size;overflow:clip}
-.n4>div{position:relative;isolation:isolate;display:grid;justify-items:center;padding-top:1cqw}
+main{padding-bottom:0}
+.n4.n4{position:relative;width:100vw;max-width:none;margin:0 calc(50% - 50vw);container-type:inline-size;overflow:clip;isolation:isolate}
+.n4>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;z-index:-1}
+.n4>div{display:grid;justify-items:center;align-content:start;padding:5cqw 0 62cqw;-webkit-text-stroke:1.5cqw #fff;paint-order:stroke fill}
 .n4 h1,.n4 a{text-wrap:nowrap;white-space:nowrap;margin:0;letter-spacing:0}
-.n4 b{position:relative;z-index:1;pointer-events:none;color:#111;font:900 49.5cqw/1 "Noto Sans TC",sans-serif}
-.n4 a{border:0;text-decoration:none;font:700 13.6cqw/.74 "Work Sans",sans-serif;letter-spacing:-.02em}
-.n4 a:lang(en){color:#3d7346}.n4 a:lang(fr){color:#b06a25;font-size:12.6cqw}
-@media(max-width:700px){.n4 h1{display:contents}.n4 b:nth-child(1){grid-row:1;font-size:55cqw;line-height:.82;letter-spacing:-.02em}.n4 a:lang(en){grid-row:2}.n4 b:nth-child(2){grid-row:3}.n4 a:lang(fr){grid-row:4}.n4 b:nth-child(3){grid-row:5}.n4 a{margin:-2cqw 0 -4.6cqw}}
-@media(min-width:701px){.n4 h1{grid-row:2;display:flex;position:relative;z-index:1;pointer-events:none}.n4 b{font-size:17cqw}.n4 a:lang(en){grid-row:1;margin-bottom:-6.4cqw}.n4 a:lang(fr){grid-row:3;margin-top:-5.6cqw}}
-</style><section class="c"><div class="n4"><div><h1><b>404</b><b>此路</b><b>不通</b></h1><a href="/en/" lang="en">ROAD CLOSED</a><a href="/fr/" lang="fr">ROUTE BARRÉE</a></div></div>
-<p>倒木擋住林道，這個頁面過不去了。</p>
-<img style="display:block;width:min(100%,560px);height:auto;margin:28px auto 0" width="958" height="1270" src="/img/404.jpg" alt="《大伐木》原稿：倒木「嗙──！」一聲橫在林道上，載滿原木的黃色卡車停在前方"></section>
+.n4 b{position:relative;z-index:1;pointer-events:none;color:#111;font:900 49cqw/1 "Noto Sans TC",sans-serif}
+.n4 a{border:0;text-decoration:none;font:700 13.4cqw/.74 "Work Sans",sans-serif;letter-spacing:-.01em}
+.n4 a:lang(en){color:#2f6b3b}.n4 a:lang(fr){color:#b5651d;font-size:12.4cqw}
+.n4 p{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;z-index:2}.n4 p span{background:#fff;padding:6px 12px}
+@media(max-width:700px){.n4 h1{display:contents}.n4 b:nth-child(1){grid-row:1;font-size:54cqw;line-height:.82;letter-spacing:-.02em}.n4 a:lang(en){grid-row:2;margin:0 0 -3.4cqw}.n4 b:nth-child(2){grid-row:3}.n4 a:lang(fr){grid-row:4;margin:2.6cqw 0 -3.4cqw}.n4 b:nth-child(3){grid-row:5}}
+@media(min-width:701px){.n4>img{object-position:50% 42%}.n4>div{padding:2.5cqw 0 30cqw;-webkit-text-stroke-width:.7cqw}.n4 h1{grid-row:2;display:flex;position:relative;z-index:1;pointer-events:none}.n4 b{font-size:16.8cqw}.n4 a:lang(en){grid-row:1;margin-bottom:-6.4cqw}.n4 a:lang(fr){grid-row:3;margin-top:-5cqw}}
+</style><section class="n4"><img width="958" height="1270" src="/img/404.jpg" alt="《大伐木》原稿：倒木「嗙──！」一聲橫在林道上，載滿原木的黃色卡車停在前方"><div><h1><b>404</b><b>此路</b><b>不通</b></h1><a href="/en/" lang="en">ROAD CLOSED</a><a href="/fr/" lang="fr">ROUTE BARRÉE</a></div><p><span>倒木擋住林道，這個頁面過不去了。</span></p></section>
 </main>
 <footer>© 2010-2026 Adoor Yeh All Rights Reserved</footer>
 <ui-dialog id="zoom"><ui-dialog-backdrop></ui-dialog-backdrop><ui-dialog-content aria-label="放大圖片" hidden><img id="big" alt=""><div class="zb"><button type="button" class="x zm" id="zp" aria-label="上一張">←</button><span class="zm" id="zn" aria-live="polite"></span><button type="button" class="x zm" id="zx" aria-label="下一張">→</button><ui-dialog-close><button type="button" class="x">關閉</button></ui-dialog-close></div></ui-dialog-content></ui-dialog>
