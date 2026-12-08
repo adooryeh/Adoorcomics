@@ -26,12 +26,15 @@ input{flex:1;appearance:none;-webkit-appearance:none;height:44px;margin:0;backgr
 input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#111;border:0}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#111;border:0}
 button{height:44px;padding:0 16px;border:1px solid #111;border-radius:0;background:#fff;color:#111;font:500 14px/1 var(--sans);letter-spacing:.04em;cursor:pointer;white-space:nowrap}button[aria-pressed=true]{background:#111;color:#fff}
 .off .ct{display:none}
+.life canvas{display:block;width:100%;aspect-ratio:4/3;background:#f3e6c4;touch-action:pan-y;cursor:crosshair}.life .ct{flex-wrap:wrap;gap:10px}.life label{flex:1 1 200px}@media(max-width:700px){.life canvas{aspect-ratio:4/5}}
 footer{text-align:center;padding:30px 24px 70px;font:500 13px/2 var(--sans);letter-spacing:.06em;color:#555}
 @media(max-width:700px){header{padding-top:22px}main{grid-template-columns:minmax(0,1fr);padding:0 18px 30px;gap:64px}h1{margin-bottom:-36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><a class="logo" href="../"><img width="658" height="75" src="../img/logo.png" alt="＞－SIDE DOOR－＞"></a><p><a href="../">← 回首頁</a></p></header>
 <main><h1>畫面測試</h1>
+<figure class="w life" data-seed="11"><canvas role="img" aria-label="六色墨點從大伐木標誌散開，自己聚成會動的細胞"></canvas>
+<figcaption><h2>墨點生物 Particle Life</h2><p>六色墨點各有喜歡和討厭的顏色，靠這一張規則表，自己聚成細胞、互相追逐。手指劃過會把牠們撥開。</p><div class="ct"><button type="button" class="nw">換一組規則</button><button type="button" class="lg">從標誌重來</button><button type="button" class="pl">暫停</button><label>數量<input type="range" min="0" max="1" step=".01" value=".35"></label></div></figcaption></figure>
 <figure class="w" data-fx="water"><div class="pic"><img width="1600" height="1777" src="../img/home2.jpg" alt="池塘邊的斜屋頂木造建築，水面上有長草的浮木"><div class="fx" data-src="pond.jpg"></div></div>
 <figcaption><h2>池水</h2><p>前景的水面在動，房子、浮木和墨線框不動。</p><div class="ct"><label>水波<input type="range" min="0" max="1" step=".01" value=".5"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
 <figure data-fx="door"><div class="pic"><img width="1080" height="1350" src="../img/gf2.jpg" alt="THE GREAT FELLING 主視覺：女子坐在貯木池的原木上"><div class="fx"></div></div>
@@ -48,5 +51,5 @@ footer{text-align:center;padding:30px 24px 70px;font:500 13px/2 var(--sans);lett
 <figcaption><h2>四色網點</h2><p>色鉛筆原稿換成青、洋紅、黃、黑四色印刷網點。</p><div class="ct"><label>網點<input type="range" min="0" max="1" step=".01" value=".2"></label><button type="button" aria-pressed="false">看原圖</button></div></figcaption></figure>
 </main>
 <footer>© 2010-2026 Adoor Yeh All Rights Reserved<br>Powered by <a href="https://shaders.paper.design">Paper Shaders</a></footer>
-<script src="paper.js" defer></script>
+<script src="paper.js" defer></script><script src="life.js" defer></script>
 </body></html>
