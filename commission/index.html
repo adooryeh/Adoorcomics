@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIDE DOOR 委託報價｜Adoor Yeh Commissions 2027</title>
-<meta name="description" content="回答烏龜默古的幾個問題，就能拿到漫畫、插畫與設計的委託估價。Commission comics, illustration and book covers from Adoor Yeh: get an estimate in English, French, German, Japanese or Spanish.">
+<meta name="description" content="回答烏龜默古的幾個問題，就能拿到漫畫、插畫與設計的委託估價。Commission comics, illustration and book covers from Adoor Yeh: get an estimate in English, French, German, Japanese, Spanish or Thai.">
 <link rel="canonical" href="https://adoorcomics.com/commission/">
 <meta property="og:title" content="SIDE DOOR 委託報價 2027">
 <meta property="og:description" content="回答烏龜默古的幾個問題，就能拿到漫畫、插畫與設計的委託估價。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SIDE DOOR"><meta property="og:url" content="https://adoorcomics.com/commission/"><meta property="og:image" content="https://adoorcomics.com/img/moku.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="像素風的水池，烏龜默古趴在池中石頭上"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anonymous+Pro:wght@400;700&family=Lora:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+HK:wght@400;700&family=Noto+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anonymous+Pro:wght@400;700&family=Lora:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+HK:wght@400;700&family=Noto+Sans:wght@400;500&family=Noto+Sans+Thai:wght@400;500;700;900&display=swap">
 <style>
 /* VOICE occasion: a slow, friendly pixel RPG encounter at the patio pond
    IDEA a 16-bit pond-side encounter: Moku the melanistic slider surfaces and keeps your quest log
@@ -20,6 +20,7 @@
    TYPE same as the CV: Archivo Black for the name and figures, Anonymous Pro for labels, Lora with Noto Sans TC for text
    LAYOUT laptop: stage (pond + dialogue) left, quest log right; phone: stage, quest log, slim total bar fixed at bottom */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b140f);--ink:light-dark(#15281c,#e1ece4);--sub:light-dark(#3f5c49,#9fbaa9);--win:light-dark(#ffffff,#111312);--bone:light-dark(#15281c,#f2f2ee);--mute:light-dark(#56695d,#a7b2ab);--leaf:light-dark(#2f6b45,#8fcf98);--gold:light-dark(#2f6b45,#9ad1a4);--field:light-dark(#ffffff,#0a0c0e);--hov:light-dark(#eaf3ec,#1c2a21);--line:light-dark(#c7d5cc,#3a4542);--px:"Anonymous Pro","Noto Sans TC","Noto Sans HK","PingFang TC","Microsoft JhengHei","Noto Sans JP",monospace;--disp:"Archivo Black","Noto Sans TC","Noto Sans HK","PingFang TC","Microsoft JhengHei","Noto Sans JP",sans-serif;--txt:"Lora","Noto Sans TC","Noto Sans HK","PingFang TC","Microsoft JhengHei","Noto Sans JP",serif}
+:lang(th){--px:"Anonymous Pro","Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI","Noto Sans TC",monospace;--disp:"Archivo Black","Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI","Noto Sans TC",sans-serif;--txt:"Lora","Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI","Noto Sans TC",serif}button[data-l=th]{font-family:"Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI",sans-serif}
 :lang(ja){--px:"Anonymous Pro","Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans TC",monospace;--disp:"Archivo Black","Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans TC",sans-serif;--txt:"Lora","Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans TC",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -1233,7 +1234,7 @@ function contractBlocks(cl,x,primary){
     ['h',p.a2],['line',p.fee(x.total,x.disc,x.rush)],['line',p.dep(x.frac,x.dep)],['line',p.bal(x.bal)],['line',p.tax],...(x.travel?[['line',p.travel]]:[]),
     ['h',p.a3],['line',p.draft(x.draft)],['line',p.due(x.due[cl])],['line',p.reply],
     ['h',p.a4],['line',p.rev],['h',p.a5],['line',p.acc],
-    ['h',p.a6],['line',p.cr1],['line',p.lic(x.uses[cl],x.terrs[cl])],['line',p.cr3],...(x.buy&&x.buy.length?[['line',p.buyout(x.buy.join(['en','fr','de','es'].includes(cl)?', ':'、'))]]:[]),['line',p.credit],['line',p.orig],
+    ['h',p.a6],['line',p.cr1],['line',p.lic(x.uses[cl],x.terrs[cl])],['line',p.cr3],...(x.buy&&x.buy.length?[['line',p.buyout(x.buy.join(['en','fr','de','es','th'].includes(cl)?', ':'、'))]]:[]),['line',p.credit],['line',p.orig],
     ['h',p.a7],['line',p.t1],['line',p.t2],['line',p.t3],
     ['h',p.a8],['line',p.conf],
     ['h',p.a9],['line',p.g1],['line',p.g2],['line',p.g3],['line',p.g4],['line',g5],
@@ -1346,7 +1347,7 @@ function zipStore(files){
 const xe=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
 function docxFrom(paras,cjk){
   const lat=o=>o.f==='disp'?'Archivo Black':o.f==='mono'?'Anonymous Pro':'Lora';
-  const run=(t,o)=>`<w:r><w:rPr><w:rFonts w:ascii="${lat(o)}" w:hAnsi="${lat(o)}" w:eastAsia="${cjk||'Noto Sans TC'}" w:cs="${lat(o)}"/>${o.b?'<w:b/>':''}${o.col?`<w:color w:val="${o.col}"/>`:''}<w:sz w:val="${o.s||22}"/><w:szCs w:val="${o.s||22}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+  const run=(t,o)=>`<w:r><w:rPr><w:rFonts w:ascii="${lat(o)}" w:hAnsi="${lat(o)}" w:eastAsia="${cjk||'Noto Sans TC'}" w:cs="${cjk==='Noto Sans Thai'?cjk:lat(o)}"/>${o.b?'<w:b/><w:bCs/>':''}${o.col?`<w:color w:val="${o.col}"/>`:''}<w:sz w:val="${o.s||22}"/><w:szCs w:val="${o.s||22}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
   const body=paras.map(([t,o={}])=>`<w:p><w:pPr>${o.c?'<w:jc w:val="center"/>':''}${o.ind?'<w:ind w:left="420"/>':''}<w:spacing w:before="${o.bf||0}" w:after="${o.a??100}" w:line="340" w:lineRule="auto"/></w:pPr>${t?run(t,o):''}</w:p>`).join('');
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1300" w:right="1300" w:bottom="1300" w:left="1300" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   return zipStore([
@@ -1447,6 +1448,78 @@ toCheckout:'填好張單，送出查詢',toCheckoutH:'阿多會收到你嘅估�
 sendSay:'最後一步喇！\n撳下面個掣，會打開已經填好嘅表格，喺嗰度撳「提交」，阿多就收到㗎喇。',sendA:'打開表格並提交',sendHint:'表格會喺新分頁打開，內容已經自動填好，撳「提交」就完成。',formMissing:'查詢表格仲準備緊，請你遲啲再嚟。',dlContractH:'Word 檔，簽約嗰陣用',editForm:'修改張單',backSend:'返去送出查詢',
 mixQ:n=>`呢 ${n} 張，每張要咩尺寸呀？\n請用 ＋／－ 慢慢分。`,mixLeft:n=>n?`仲有 ${n} 張未分`:'全部分好喇',
 perQ:'廣告打算登幾耐呀？',per:{m1:'1 個月',m3:'3 個月',m6:'6 個月',y1:'1 年'},boothTag:'包擺檔費 NT$5,000',dueEach:'每項嘅交稿日可以唔同。',dueSame:'全部同一日'})}
+/* ภาษาไทย: โมกุพูดแบบคุณตาใจดี เรียกตัวเองว่า "ตา" และสุภาพกับลูกค้าเสมอ */
+{const n1=u=>()=>u,pg='\nทำหลายหน้ามีส่วนลด: 4 หน้าขึ้นไปลด 5%, 8 หน้าขึ้นไปลด 10%, 16 หน้าขึ้นไปลด 15%';
+T.th={h1:'ประเมินราคางานจ้าง',hdr:'ตอบคำถามของโมกุเพื่อดูราคาประเมินงานจ้าง งานคอมิกคิดราคาเป็นหน้า',
+intro:'Adoor รับตามาเลี้ยงจากบ้านคุณยาย ตาอายุมากกว่า Adoor อีกนะ\nเอาละ บอกตาก่อนนะ งานชิ้นนี้จะเอาไปใช้ที่ไหน',more:n=>`ดีเลย ตอนนี้มี ${n} รายการแล้วนะ\n…แล้วชิ้นต่อไปจะเอาไปใช้ที่ไหนล่ะ`,
+kind:{comic:'คอมิก',illus:'ภาพประกอบ',cover:'ปกหนังสือ',line:'สติกเกอร์ LINE',mural:'ภาพวาดฝาผนัง',live:'งานวาดนอกสถานที่',portrait:'ภาพเหมือน',motion:'โมชันดีไซน์',graphic:'กราฟิกดีไซน์',web:'ออกแบบเว็บไซต์',packI:'ภาพประกอบแบรนด์ / บรรจุภัณฑ์',packD:'ออกแบบแบรนด์ / บรรจุภัณฑ์'},
+kindH:{comic:'',illus:'',cover:'',line:'ชุดละ 8–40 ตัว',mural:'ไม่รวมค่าวัสดุ',live:'สเก็ตช์ในงานอีเวนต์ วาดสดชิ้นใหญ่ ภาพฝาผนัง',portrait:'วาดสดที่บูธ',motion:'',graphic:'',liveHr:'',web:'',packI:'',packD:''},
+unit:{comic:n1('หน้า'),illus:n1('ภาพ'),cover:n1('ปก'),line:n1('ตัว'),mural:n1('ตร.ม.'),live:n1('ชั่วโมง'),portrait:n1('ชั่วโมง'),motion:n1('วินาที'),graphic:n1('ชิ้น'),web:n1('หน้า'),packI:n1('แบบ'),packD:n1('แบบ'),pg:n1('หน้า')},
+qtyFmt:(n,u)=>`${n} ${u}`,checkout:'ดูรายการและสรุปยอด',items:n=>`${n} รายการ`,
+qty:{comic:'ประมาณกี่หน้าล่ะ'+pg,illus:'อยากได้ภาพประกอบกี่ภาพ',cover:'ทำปกหนังสือกี่เล่ม',line:'สติกเกอร์ชุดนี้มีกี่ตัว\nสติกเกอร์ LINE หนึ่งชุดมี 8, 16, 24, 32 หรือ 40 ตัว',mural:'ผนังกว้างประมาณกี่ตารางเมตร',live:'วาดที่หน้างานกี่ชั่วโมง',portrait:'ให้ Adoor นั่งวาดที่บูธกี่ชั่วโมงดี',motion:'ความยาวประมาณกี่วินาที',graphic:'ออกแบบกี่ชิ้น',web:'เว็บไซต์มีประมาณกี่หน้า',packI:'วาดภาพบรรจุภัณฑ์กี่แบบ',packD:'ออกแบบบรรจุภัณฑ์กี่แบบ',pg:'เล่มนี้ประมาณกี่หน้าล่ะ\nราคาขั้นต่ำ NT$8,000'},
+ok:'ตกลง',qtyErr:'กรุณาใส่ตัวเลข 1 ถึง 2000',
+dq:{comic:'ขาวดำหรือสีดี',illus:'ภาพประกอบขนาดเท่าไร',cover:'เฉพาะภาพปก หรือรวมออกแบบปกด้วย',line:'สติกเกอร์ภาพนิ่งหรือเคลื่อนไหว',mural:'ในอาคารหรือกลางแจ้ง',live:'เป็นงานวาดนอกสถานที่แบบไหน',portrait:'วาดถึงช่วงไหนดี',motion:'อยากได้ภาพเคลื่อนไหวแบบไหน',graphic:'เป็นงานกราฟิกแบบไหน',web:'อยากให้ Adoor ทำถึงขั้นไหน',packI:'ขอบเขตงานภาพประกอบถึงไหน',packD:'ขอบเขตงานออกแบบถึงไหน'},
+det:{bw:'ขาวดำ',color:'สี',s:'ภาพเล็ก',m:'ครึ่งหน้า',l:'เต็มหน้าหรือหน้าคู่',art:'เฉพาะภาพปก',full:'ภาพปกพร้อมออกแบบปก',st:'สติกเกอร์ภาพนิ่ง',an:'สติกเกอร์เคลื่อนไหว',in:'ในอาคาร',out:'กลางแจ้ง',sk:'สเก็ตช์ในงานอีเวนต์',lg:'วาดสดชิ้นใหญ่',hd:'เฉพาะศีรษะ',hb:'ครึ่งตัว',fb:'เต็มตัว',a6:'A6',a5i:'A5',a4i:'A4',a3i:'A3',a2i:'A2 ขึ้นไป',mg:'โมชันกราฟิก / ตัวอักษรเคลื่อนไหว',fbf:'แอนิเมชันวาดมือทีละเฟรม',po:'โปสเตอร์',dm:'ใบปลิว / แผ่นพับ',logo:'โลโก้ / อัตลักษณ์แบรนด์',pg:'จัดหน้าหนังสือหรือบุ๊กเล็ต',wd:'ออกแบบหน้าตาเว็บ',wb:'ออกแบบและสร้างเว็บ',pi1:'ภาพหลักหนึ่งภาพ',pi2:'ภาพชุดและลวดลายต่อยอด',pd1:'จัดวางบรรจุภัณฑ์',pd2:'รวมแบบไดคัตและไฟล์พร้อมพิมพ์',pd3:'อัตลักษณ์แบรนด์และบรรจุภัณฑ์'},
+detH:{st:'370×320 px',an:'320×270 px ชุดละไม่เกิน 24 ตัว',a6:'105×148 mm',a5i:'148×210 mm',a4i:'210×297 mm',a3i:'297×420 mm',a2i:'420×594 mm+',pg:'ราคาขั้นต่ำ NT$8,000'},
+useQ:'งานนี้จะเอาไปใช้ที่ไหน บอกตาหน่อยนะ',use:['นิตยสาร / สื่อ','หนังสือ / สิ่งพิมพ์','หน่วยงานรัฐ / นิทรรศการ / การศึกษา','แบรนด์ / สินค้า / บรรจุภัณฑ์','โฆษณา','ส่วนตัว','บริษัทเอกชน'],
+useH:['ตีพิมพ์ครั้งเดียว','หนังสือ หนังสือภาพ คอมิก','พิพิธภัณฑ์ ภาครัฐ นิทรรศการ สื่อการสอน','สินค้า บรรจุภัณฑ์ ของที่ระลึก','แคมเปญ ป้ายโฆษณากลางแจ้ง','สะสมส่วนตัว ของขวัญ','ใช้ภายในบริษัท สำนักงาน งานนำเสนอ'],
+terrQ:'จะเผยแพร่ที่ไหนบ้าง',terr:['ประเทศเดียว','ทั่วโลก'],terrH:['เลือกหนึ่งประเทศ','หลายประเทศหรือทั่วโลก'],
+countryQ:'จะเผยแพร่ในประเทศไหน\nพิมพ์แค่ไม่กี่ตัวอักษร เดี๋ยวตาหาให้',countryPh:'เช่น ไทย',countryErr:'กรุณาเลือกประเทศจากรายการ',
+added:(d,p)=>`ได้เลย ตาจดไว้แล้วนะ:\n${d} ราคาประมาณ ${p}\n…รับอะไรเพิ่มอีกไหม`,addMore:'เพิ่มอีกรายการ',toOpts:'กลับไปที่ตัวเลือก',checkoutNow:'สรุปยอด',checkoutNowH:'เลือกวันส่งงานและดูยอดรวม',
+time:(n,d,f)=>`ทั้งหมด ${n} รายการ\nดูจากตารางงานของ Adoor เสร็จเร็วที่สุดคือ ${f}\nอยากได้งานวันไหนดี ถ้าเร่งมากจะมีค่างานด่วนนะ`,
+noDue:'ไม่กำหนดวันส่ง',dateErr:'จิงเกิลเบลส์ ช่วงนี้หยุดพักจ้ะ! เลือกวันตั้งแต่ปีหน้าเป็นต้นไปนะ',dueAria:'วันส่งงาน',empty:'ยังไม่มีรายการเลย เลือกอะไรสักอย่างก่อนนะ',
+tooFast:due=>`…เอ ก่อน ${due} วาดไม่ทันหรอกนะ\nเต่าแก่อย่างตารู้ดีว่าช้าๆ ได้พร้าเล่มงาม เปลี่ยนเป็นวันอื่นดีไหม`,rushH:'มีค่างานด่วน',normalH:'ความเร็วปกติ',pickOther:'เลือกวันอื่นเอง',
+done:(n,t,dp)=>`เรียบร้อย ตาเขียนใบสรุปให้แล้วนะ\nทั้งหมด ${n} รายการ ราคาประเมิน ${t} มัดจำ ${dp}\n…จะทำอะไรต่อดี`,
+toContract:'กรอกข้อมูลและส่งออกสัญญา',toContractH:'สร้างสัญญาเป็นไฟล์ Word',copy:'คัดลอกใบสรุป',copyH:'วางในข้อความแล้วส่งให้ Adoor',mail:'ส่งอีเมลถึง Adoor',backAdd:'กลับไปเพิ่มรายการ',
+contractSay:'…สัญญาต้องมีข้อมูลของผู้ว่าจ้างนะ\nกรอกเสร็จแล้วกด “ส่งออกสัญญา” จะได้ไฟล์ Word',
+f:{name:'ชื่อผู้ว่าจ้าง',namePh:'ชื่อบริษัทหรือชื่อ-นามสกุล',contact:'ผู้ติดต่อ',email:'อีเมล',tel:'โทรศัพท์',addr:'ที่อยู่',id:'เลขทะเบียนบริษัทหรือเลขประจำตัว',opt:'ไม่บังคับ'},
+export:'ส่งออกสัญญา',reqErr:'กรุณากรอกชื่อผู้ว่าจ้างและอีเมล',noDl:'ดาวน์โหลดไฟล์ในมุมมองนี้ไม่ได้ กรุณาเปิดหน้านี้ในเบราว์เซอร์บนคอมพิวเตอร์',declined:'ยกเลิกการดาวน์โหลดแล้ว',failed:'ดาวน์โหลดไม่สำเร็จ กรุณาลองใหม่ภายหลัง',
+exported:'ส่งออกสัญญาเรียบร้อยแล้ว\nช่วยตรวจดูเนื้อหา ลงนามทั้งสองฝ่าย แล้วส่งให้ Adoor นะ\nจะได้รับแบบร่างภายในสามวันทำการหลังลงนาม',again:'ส่งออกอีกครั้ง',
+back:'ย้อนกลับ',restart:'ภาษา',card:'ม้วนราคา',cartEmpty:'ยังไม่มีรายการ',work:'ปริมาณงานรวม',disc:'ส่วนลดงานใหญ่',due:'วันส่งงาน',rush:'ค่างานด่วน',dep:'มัดจำ',none:'ไม่มี',atCheckout:'เลือกตอนสรุปยอด',tooTight:'กระชั้นเกินไป',composing:'กำลังเพิ่ม',
+notePre:'ก่อนเลือกวันส่งงาน ราคาประเมินยังไม่รวมค่างานด่วน',
+noteDone:'นี่คือราคาประเมิน รวมค่าผลิตงาน สิทธิ์ใช้งานพื้นฐาน และการแก้ไขสองครั้งต่อรายการ Adoor จะยืนยันราคาสุดท้าย ชำระมัดจำเมื่อลงนาม: ถ้ายอดรวมเกิน NT$100,000 ชำระ 1/4 นอกนั้นชำระ 1/2 ส่งแบบร่างภายในสามวันทำการหลังลงนาม และชำระส่วนที่เหลือเมื่อส่งมอบงาน',
+mailLine:'ติดต่องานจ้าง: adoor.yeh@pm.me',bar:'ราคาประเมิน',barA:'รายละเอียด',approx:'ประมาณ',del:'ลบรายการนี้',half:'ครึ่งวัน',days:n=>`${n} วันทำการ`,
+copied:'คัดลอกแล้ว นำไปวางในข้อความหรืออีเมลถึง Adoor ได้เลย',copyFail:'คัดลอกอัตโนมัติไม่ได้ กรุณาเลือกข้อความในม้วนราคาเอง',mailFail:'ถ้าแอปอีเมลไม่เปิดขึ้นมา กรุณาเขียนถึง adoor.yeh@pm.me',
+sum:{t:'ใบประเมินราคางานจ้าง SIDE DOOR',work:'ปริมาณงานรวม',due:'วันส่งงาน',undecided:'ยังไม่กำหนด',disc:'ส่วนลดงานใหญ่',rush:'ค่างานด่วน',total:'ราคาประเมินรวม',dep:'มัดจำ',foot:'รวมค่าผลิตงาน สิทธิ์ใช้งานพื้นฐาน และการแก้ไขสองครั้งต่อรายการ Adoor จะยืนยันราคาสุดท้าย'},
+subject:'สอบถามงานจ้าง',sep:' · ',comma:', ',kindQ:'คราวนี้อยากให้ Adoor ทำอะไรให้ล่ะ',
+custom:'การใช้งานอื่น',customH:'อธิบายเอง',customAsk:'เล่าให้ตาฟังสั้นๆ ว่าจะเอาไปใช้อย่างไร\nเดี๋ยวตาถามอีกสองสามข้อ จะได้หาราคาที่เหมาะให้',customPh:'เช่น ปกวารสารชุมชน',customErr:'กรุณาอธิบายการใช้งานก่อน',
+g1:'งานนี้ใช้เพื่อขายของ หรือโปรโมตแบรนด์หรือสินค้าหรือเปล่า',g1n:'ไม่ใช่',g1nH:'เนื้อหา ไม่แสวงกำไร หรือสาธารณประโยชน์',g1y:'ใช่',g1yH:'ใช้เชิงพาณิชย์',
+g2a:'ใกล้เคียงกับแบบไหนที่สุด',g2a0:'ตีพิมพ์ครั้งเดียว',g2a0H:'นิตยสาร หนังสือพิมพ์ บทความออนไลน์',g2a1:'ตีพิมพ์เป็นหนังสือ',g2a1H:'หนังสือ หนังสือภาพ คอมิก',g2a2:'นิทรรศการ การศึกษา หรือหน่วยงานรัฐ',g2a2H:'พิพิธภัณฑ์ ภาครัฐ สื่อการสอน',
+g2b:'ผลงานจะไปปรากฏที่ไหน',g2b0:'บนสินค้าหรือบรรจุภัณฑ์',g2b0H:'ของที่วางขาย',g2b1:'ในโฆษณา',g2b1H:'โฆษณา ป้าย แคมเปญ',g2b2:'ทั้งสองอย่าง',g2b2H:'',
+mapped:(c,u)=>`เข้าใจแล้ว “${c}” คิดราคาแบบ “${u}” นะ\n…แล้วคราวนี้อยากให้ Adoor ทำอะไรให้ล่ะ`,
+finish:'เสร็จเร็วที่สุด',hours:n=>`${n} ชั่วโมง`,sizeQ:'โฆษณาขนาดเท่าไรดี',
+size:{a2:'โปสเตอร์ A3 / A2',a0:'โปสเตอร์ A1 / A0',b0:'โปสเตอร์ B1 / B0',six:'ป้ายรถเมล์ 6-sheet',big:'บิลบอร์ดขนาดใหญ่ 48-sheet',dig:'จอดิจิทัล',other:'ขนาดอื่น',post:'โปสต์การ์ด',a5:'A5',a4:'A4',igp:'โพสต์ Instagram',igs:'สตอรี่ Instagram',fbe:'ภาพปกอีเวนต์ Facebook',fbp:'โพสต์ Facebook',yt:'ภาพปก YouTube',otherd:'ขนาดอื่น'},
+sizeCQ:'ช่วยเขียนขนาดตรงนี้นะ เช่น 300×200 cm',sizeErr:'กรุณาใส่ขนาด',bulk:'ทำหลายชิ้นมีส่วนลดนะ ยิ่งเยอะ ราคาต่อชิ้นยิ่งถูก',unitP:'ราคาต่อหน่วย',eoy:'ช่วงปลายปีให้ Adoor ได้พักนะ ไม่รับงานใหม่',
+sizeCatQ:'โฆษณานี้เป็นงานพิมพ์หรือดิจิทัล',cat:{p:'งานพิมพ์',d:'ดิจิทัล'},catH:{p:'A4, A5, โปสต์การ์ด, โปสเตอร์, ป้ายโฆษณา',d:'Instagram, Facebook, YouTube, จอดิจิทัล'},
+lineQtyErr:'กรุณาเลือก 8, 16, 24, 32 หรือ 40 ตัว',lineAnErr:'สติกเกอร์เคลื่อนไหวหนึ่งชุดมีได้ไม่เกิน 24 ตัว กรุณาเปลี่ยนจำนวนหรือเลือกภาพนิ่ง',notList:'ไม่มีในรายการ พิมพ์เอง',
+whereQ:'จะให้ไปวาดที่ไหนล่ะ',whereTW:'ไต้หวัน',whereAbroad:'ต่างประเทศ (นอกไต้หวัน)',whereAbroadH:'ไม่รวมค่าเดินทาง',travelTag:'นอกไต้หวัน ไม่รวมค่าเดินทาง',travelNote:'งานวาดนอกไต้หวัน: ค่าตั๋วเครื่องบินไปกลับ ที่พัก การเดินทางในพื้นที่ และค่าอาหารรายวันคิดแยกต่างหาก ตามจริงหรือผู้ว่าจ้างเป็นผู้จัดการให้',
+liveTypeQ:'เป็นงานวาดนอกสถานที่แบบไหนล่ะ',kcat:{draw:'วาดภาพ',design:'ออกแบบ'},kcatQ:{draw:'อยากให้ Adoor วาดอะไรล่ะ',design:'อยากให้ Adoor ออกแบบอะไรล่ะ'},
+curL:'สกุลเงิน',curNote:d=>`สกุลเงินอื่นแสดงเพื่ออ้างอิงเท่านั้น${d?` (อัปเดตอัตราแลกเปลี่ยน ${d})`:' (อ้างอิงอัตราของ Bank of Taiwan)'} สัญญาและการชำระเงินใช้ดอลลาร์ไต้หวันใหม่ (NT$)`,
+buyQ:'พอวาดสดชิ้นใหญ่เสร็จแล้ว จะจัดการกับผลงานอย่างไรดี',buyNo:'ไม่ซื้อขาด',buyNoH:'ต้นฉบับและลิขสิทธิ์เป็นของ Adoor',buyYes:'ซื้อขาด',buyYesH:'ต้นฉบับและสิทธิทางเศรษฐกิจเป็นของผู้ว่าจ้าง',buyTag:'ซื้อขาด',
+toCheckout:'กรอกใบสรุปและส่งคำถาม',toCheckoutH:'Adoor จะได้รับราคาประเมินและหมายเหตุของคุณ',checkoutSay:'…ช่วยกรอกใบสรุปหน่อยนะ รายละเอียดงาน ภาพอ้างอิง หรือเรื่องที่อยากคุย เขียนไว้ในหมายเหตุได้เลย\nกด “ส่งคำถาม” เพื่อไปขั้นสุดท้าย',
+noteF:'หมายเหตุ',notePh:'รายละเอียดงาน ลิงก์อ้างอิง คำถาม (ไม่บังคับ)',sendBtn:'ส่งคำถาม',sendSay:'ขั้นสุดท้ายแล้ว!\nปุ่มด้านล่างจะเปิดแบบฟอร์มที่กรอกไว้ให้แล้ว แค่กด “ส่ง” (Submit) ก็ถึงมือ Adoor',sendA:'เปิดแบบฟอร์มและส่ง',sendHint:'แบบฟอร์มจะเปิดในแท็บใหม่ กรอกข้อมูลไว้ให้แล้ว กด “ส่ง” (Submit) เป็นอันเสร็จ',formMissing:'แบบฟอร์มยังไม่พร้อม ไว้แวะมาใหม่นะ',
+dlContract:'ดาวน์โหลดร่างสัญญา',dlContractH:'ไฟล์ Word สำหรับลงนาม',editForm:'แก้ไขใบสรุป',backSend:'กลับไปส่งคำถาม',langL:'ภาษา',
+mixQ:n=>`ทั้ง ${n} ภาพ แต่ละภาพอยากได้ขนาดไหน\nกด + และ − ค่อยๆ แบ่งไปนะ ไม่ต้องรีบ`,mixLeft:n=>n?`เหลืออีก ${n} ภาพ`:'แบ่งครบแล้ว',list:', ',
+perQ:'จะลงโฆษณานานแค่ไหน',per:{m1:'1 เดือน',m3:'3 เดือน',m6:'6 เดือน',y1:'1 ปี'},perTag:p=>`ลงโฆษณา ${p}`,boothTag:'รวมค่าออกบูธ NT$5,000',dueEach:'แต่ละรายการกำหนดวันส่งต่างกันได้นะ',dueSame:'ส่งวันเดียวกันทั้งหมด'};
+LANGS.push(['th','ไทย']);
+/* ค.ศ. ไม่ใช่ พ.ศ. เพื่อให้วันที่ตรงกับสัญญาภาษาอังกฤษ */
+LOC.th='th-TH-u-ca-gregory-nu-latn';CJK_FONT.th='Noto Sans Thai';CONTRACT_LANGS.th=['th','en'];CUR_DEF.th='THB';LANG_EN_NAME.th='Thai';MODE_L.th=['อัตโนมัติ','กลางวัน','กลางคืน'];
+CV_T.th={clients:'ลูกค้าและสื่อ',cv:'ประวัติ',follow:'ติดตาม Adoor',g:{res:'ศิลปินในพำนัก',grant:'ทุนและรางวัล',book:'หนังสือ',exh:'นิทรรศการและเทศกาล'}};
+const g5=CP.en.g5;CP.en.g5=p=>p==='Thai'?'5. This agreement is made in Thai and English; in case of discrepancy, the English version prevails.':g5(p);
+CP.th={title:'สัญญาว่าจ้างสร้างสรรค์ผลงาน',no:n=>`สัญญาเลขที่ ${n}`,parties:'คู่สัญญา',a:x=>`ฝ่าย ก (ผู้ว่าจ้าง): ${x}`,contact:(c,t)=>`ผู้ติดต่อ: ${c||'________'}    โทรศัพท์: ${t||'________'}`,email:e=>`อีเมล: ${e}`,addr:a=>`ที่อยู่: ${a||'________________'}`,id:i=>`เลขทะเบียนบริษัทหรือเลขประจำตัว: ${i||'________'}`,b:'ฝ่าย ข (ศิลปิน): Adoor Yeh    ชื่อตามกฎหมาย: ________',bEmail:'อีเมล: adoor.yeh@pm.me',
+intro:'ฝ่าย ก ว่าจ้างฝ่าย ข ให้สร้างสรรค์ผลงานตามรายการด้านล่าง คู่สัญญาตกลงกันดังต่อไปนี้:',
+a1:'ข้อ 1  ขอบเขตงาน',item:(i,d,p)=>`${i}. ${d} ค่าจ้าง NT$${p}`,a1n:'เมื่อลงนาม ฝ่าย ก ต้องส่งมอบข้อความ ข้อมูลอ้างอิง และข้อกำหนด (ขนาด รูปแบบไฟล์ ระยะตัดตก ฯลฯ) ที่จำเป็นต่อการทำงาน',
+a2:'ข้อ 2  ค่าจ้างและการชำระเงิน',fee:(t,d,r)=>`1. ค่าจ้างรวมทั้งสิ้น NT$${t}${d?` รวมส่วนลดงานใหญ่ ${d}% แล้ว`:''}${r?` รวมค่างานด่วน ${r}% แล้ว`:''}`,dep:(f,v)=>`2. ชำระมัดจำ ${f} ของยอดรวม เป็นเงิน NT$${v} ภายในห้าวันหลังลงนาม ฝ่าย ข เริ่มงานเมื่อได้รับมัดจำ`,bal:v=>`3. ชำระส่วนที่เหลือ NT$${v} ภายในสิบสี่วันหลังส่งมอบผลงานฉบับสมบูรณ์`,tax:'4. ภาษี ใบแจ้งหนี้ และการหักภาษี ณ ที่จ่าย ให้เป็นไปตามกฎหมายที่ใช้บังคับและข้อตกลงเป็นลายลักษณ์อักษรระหว่างคู่สัญญา',
+a3:'ข้อ 3  กำหนดเวลา',draft:d=>`1. ฝ่าย ข ต้องส่งแบบร่างภายใน ${d} วันทำการหลังลงนามและได้รับมัดจำ`,due:d=>`2. วันส่งมอบผลงานฉบับสมบูรณ์: ${d||'ตกลงกันเป็นลายลักษณ์อักษรภายหลัง'}`,reply:'3. ฝ่าย ก ต้องตอบกลับแบบร่างหรือฉบับแก้ไขแต่ละครั้งภายในห้าวันทำการ หากฝ่าย ก ตอบกลับหรือส่งข้อมูลล่าช้า ให้เลื่อนวันส่งมอบออกไปตามระยะเวลาที่ล่าช้า',
+a4:'ข้อ 4  การแก้ไข',rev:'แต่ละรายการรวมการแก้ไขสองครั้ง การแก้ไขเพิ่มเติม หรือการเปลี่ยนองค์ประกอบภาพ เนื้อหา หรือข้อกำหนดหลังอนุมัติแล้ว คิดค่าใช้จ่ายแยกต่างหากและอาจทำให้วันส่งมอบเลื่อนออกไป',
+a5:'ข้อ 5  การตรวจรับ',acc:'ฝ่าย ก ต้องตรวจผลงานฉบับสมบูรณ์ภายในเจ็ดวันหลังส่งมอบ หากไม่มีข้อโต้แย้งที่ชัดเจนเป็นลายลักษณ์อักษรภายในเวลาดังกล่าว ให้ถือว่าตรวจรับแล้ว',
+a6:'ข้อ 6  ลิขสิทธิ์และการอนุญาตใช้งาน',cr1:'1. ฝ่าย ข เป็นผู้สร้างสรรค์ผลงาน และสงวนไว้ซึ่งธรรมสิทธิ์และสิทธิทางเศรษฐกิจทั้งหมด',lic:(u,t)=>`2. เมื่อชำระเงินครบถ้วน ฝ่าย ก ได้รับอนุญาตให้ใช้งานแบบไม่ผูกขาด (non-exclusive) การใช้งาน: ${u}; อาณาเขต: ${t}; ระยะเวลา: ____ ปีนับจากวันส่งมอบ`,cr3:'3. การใช้งานนอกเหนือจากที่อนุญาต รวมถึงการดัดแปลง การทำสินค้า หรือการอนุญาตช่วง ต้องมีข้อตกลงเป็นลายลักษณ์อักษรและค่าตอบแทนแยกต่างหาก',credit:'4. ฝ่าย ก ต้องให้เครดิตผลงานว่า “Illustration: Adoor Yeh” หรือรูปแบบอื่นที่ฝ่าย ข เห็นชอบ',orig:'5. ฝ่าย ข เป็นเจ้าของต้นฉบับ แบบร่าง และไฟล์ต้นทาง และนำผลงานไปใช้ในแฟ้มผลงาน นิทรรศการ และการประชาสัมพันธ์ของตนได้',
+a7:'ข้อ 7  การบอกเลิกสัญญา',t1:'1. หากฝ่าย ก บอกเลิกก่อนส่งแบบร่าง จะไม่คืนเงินมัดจำ',t2:'2. หากฝ่าย ก บอกเลิกหลังส่งแบบร่างแล้ว ฝ่าย ก ต้องชำระค่างานตามสัดส่วนที่ทำเสร็จ และไม่น้อยกว่าเงินมัดจำ',t3:'3. หากฝ่ายใดผิดสัญญาในสาระสำคัญและไม่แก้ไขภายในสิบวันหลังได้รับหนังสือแจ้ง อีกฝ่ายบอกเลิกสัญญาได้',
+a8:'ข้อ 8  การรักษาความลับ',conf:'แต่ละฝ่ายต้องรักษาความลับของข้อมูลที่ยังไม่เปิดเผยของอีกฝ่ายซึ่งได้รู้จากโครงการนี้ ทั้งนี้ไม่จำกัดการใช้งานตามข้อ 6.5 หลังเผยแพร่แล้ว',
+a9:'ข้อ 9  ข้อกำหนดทั่วไป',g1:'1. ฝ่าย ก มีเวลาตรวจสอบสัญญานี้ไม่น้อยกว่าสามวัน และทั้งสองฝ่ายลงนามโดยเข้าใจเนื้อหาครบถ้วน',g2:'2. การแก้ไขสัญญาต้องทำเป็นลายลักษณ์อักษร เรื่องที่ไม่ได้กำหนดไว้ให้ใช้กฎหมายของสาธารณรัฐจีน (ไต้หวัน) และหลักสุจริต',g3:'3. คู่สัญญาตกลงให้ศาลแขวงไทเป ไต้หวัน (Taiwan Taipei District Court) เป็นศาลชั้นต้นสำหรับข้อพิพาท',g4:'4. สัญญานี้ทำขึ้นสองฉบับ แต่ละฝ่ายเก็บไว้ฝ่ายละหนึ่งฉบับ',g5:'5. สัญญานี้ทำขึ้นเป็นภาษาไทยและภาษาอังกฤษ หากมีข้อความขัดแย้งกัน ให้ยึดฉบับภาษาอังกฤษเป็นหลัก',
+sig:'ลงนามฝ่าย ก: ______________    ลงนามฝ่าย ข: ______________',date:d=>`วันที่ลงนาม: ______________    วันที่ออกใบประเมิน: ${d}`,foot:'สร้างโดยหน้าประเมินราคา SIDE DOOR จากรายการที่เสนอราคา กรุณาตรวจสอบเนื้อหาก่อนลงนาม และปรึกษานักกฎหมายหากจำเป็น',
+travel:'5. สำหรับงานวาดนอกไต้หวัน ฝ่าย ก เป็นผู้รับผิดชอบค่าเดินทาง (ตั๋วเครื่องบินไปกลับ ที่พัก การเดินทางในพื้นที่ และค่าอาหารรายวัน) แยกจากค่าจ้างข้างต้น โดยเบิกตามจริงหรือฝ่าย ก จัดการให้โดยตรง',
+buyout:n=>`※ รายการที่ ${n} ในข้อ 1 เป็นการซื้อขาด: เมื่อชำระเงินครบถ้วน กรรมสิทธิ์ในต้นฉบับและสิทธิทางเศรษฐกิจในผลงานโอนเป็นของฝ่าย ก ฝ่าย ข ยังคงมีธรรมสิทธิ์ และนำภาพผลงานไปแสดงในแฟ้มผลงาน นิทรรศการ และการประชาสัมพันธ์ได้`}}
 const USE_K=[1,1.25,1.25,2,3,1,1.5],TERR_K=[1,1.5];
 const ISO='TW JP KR CN HK MO SG MY TH VN PH ID IN US CA MX BR AR CL CO PE GB IE FR DE IT ES PT NL BE LU CH AT DK SE NO FI IS PL CZ SK HU RO BG GR HR SI RS BA ME MK AL EE LV LT UA MD BY RU TR IL AE SA QA KW BH OM JO LB EG MA TN DZ ZA NG KE GH ET TZ UG AU NZ FJ PG MN KZ UZ KG TJ TM AF PK BD LK NP BT MM KH LA BN TL MV IR IQ SY YE CY MT MC LI AD SM VA CU DO JM HT PR TT BS BB BZ GT HN SV NI CR PA EC BO PY UY VE GY SR SN CI CM CD CG AO MZ ZW ZM MW MG MU RW BI SO SD SS LY NE ML BF TD GA GQ GN SL LR TG BJ MR GM GW CV ST SC KM DJ ER LS SZ BW NA GE AM AZ NC PF WS TO VU SB KI TV NR PW FM MH GL FO GI IM JE GG'.split(' ');
 const $=id=>document.getElementById(id);
@@ -1505,7 +1578,7 @@ function steps(){
     g2a:{say:l.g2a,opts:[[l.g2a0,l.g2a0H,()=>{draft.use=0;return'kindCat'}],[l.g2a1,l.g2a1H,()=>{draft.use=1;return'kindCat'}],[l.g2a2,l.g2a2H,()=>{draft.use=2;return'kindCat'}]]},
     g2b:{say:l.g2b,opts:[[l.g2b0,l.g2b0H,()=>{draft.use=3;return'kindCat'}],[l.g2b1,l.g2b1H,()=>{draft.use=4;return'kindCat'}],[l.g2b2,l.g2b2H,()=>{draft.use=4;return'kindCat'}]]},
     kindCat:{say:draft.useCustom&&draft.use!=null?l.mapped(draft.useCustom,l.use[draft.use],USE_K[draft.use]):l.kindQ,
-      opts:['draw','design'].map(c=>[l.kcat[c],KCAT[c].map(k=>l.kind[k]).join(['en','fr','de','es','esl'].includes(lang)?', ':'、'),()=>{draft.cat=c;return'kind'},c])},
+      opts:['draw','design'].map(c=>[l.kcat[c],KCAT[c].map(k=>l.kind[k]).join(['en','fr','de','es','esl','th'].includes(lang)?', ':'、'),()=>{draft.cat=c;return'kind'},c])},
     kind:{say:l.kcatQ[draft.cat||'draw'],
       opts:(KCAT[draft.cat]||KINDS).map(k=>[l.kind[k],l.kindH[k],()=>{draft.kind=k;delete draft.mix;if(k==='packI'||k==='packD')draft.use=3;delete draft.qty;delete draft.detail;return k==='live'?'liveType':k==='graphic'?'detail':'qty'},k])},
     qty:{say:unitKey(draft)==='pg'?l.qty.pg:BULK.includes(draft.kind)?l.qty[draft.kind]+'\n'+l.bulk:l.qty[draft.kind],num:true},
@@ -1664,7 +1737,7 @@ function ctx(langs,no){
   return o;
 }
 function applyLang(){
-  const l=L();document.documentElement.lang=LOC[lang];
+  const l=L();document.documentElement.lang=LOC[lang].split('-u-')[0];
   $('h1').textContent=l.h1;if(typeof sndLabel==='function'&&$('snd'))try{sndLabel()}catch(_){}$('back').textContent='◀ '+l.back;$('restart').textContent=l.restart;
   $('cardT').textContent=l.card;renderCV();setMode(mode);$('mail').textContent=l.mailLine;$('barL').textContent=l.bar;$('barA').textContent=l.barA;
 }
@@ -1698,7 +1771,7 @@ function text(){const t=totals(cart),l=L(),s=l.sum;return[s.t,...cart.map((it,i)
 async function exportContract(){const l=L();
   const dl=downloads||(window.claude&&window.claude.use?await window.claude.use('downloads').catch(()=>null):null);
   const langs=CONTRACT_LANGS[lang],no='SD-'+ymd(new Date()).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  try{const file={filename:`SIDE DOOR ${langs[0]==='zh'?'委託合約':langs[0]==='ja'?'委託制作契約書':langs[0]==='fr'?'contrat':langs[0]==='de'?'Vertrag':langs[0]==='es'?'contrato':'agreement'} ${client.c_name.replace(/[\\/:*?"<>|]/g,'')}.docx`,data:docxFrom(contractParas(langs,ctx(langs,no)),CJK_FONT[langs[0]])};if(dl)await dl.save(file);else{const u=URL.createObjectURL(new Blob([file.data],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})),a=document.createElement('a');a.href=u;a.download=file.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}go('exported')}
+  try{const file={filename:`SIDE DOOR ${langs[0]==='zh'?'委託合約':langs[0]==='ja'?'委託制作契約書':langs[0]==='fr'?'contrat':langs[0]==='de'?'Vertrag':langs[0]==='es'?'contrato':langs[0]==='th'?'สัญญาว่าจ้าง':'agreement'} ${client.c_name.replace(/[\\/:*?"<>|]/g,'')}.docx`,data:docxFrom(contractParas(langs,ctx(langs,no)),CJK_FONT[langs[0]])};if(dl)await dl.save(file);else{const u=URL.createObjectURL(new Blob([file.data],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})),a=document.createElement('a');a.href=u;a.download=file.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}go('exported')}
   catch(err){$('err').textContent=err&&err.code==='declined'?l.declined:l.failed}}
 function sendText(){const l=L(),f=l.f;return[text(),'',`${f.name}: ${client.c_name||''}`,client.c_contact?`${f.contact}: ${client.c_contact}`:'',`${f.email}: ${client.c_email||''}`,client.c_tel?`${f.tel}: ${client.c_tel}`:'',client.c_addr?`${f.addr}: ${client.c_addr}`:'',`${l.langL}: ${LANGS.find(x=>x[0]===lang)?.[1]||lang}`].filter(x=>x!=='').join('\n')}
 function formUrl(){if(!FORM.url)return'';const p=new URLSearchParams();p.set('usp','pp_url');const v={name:client.c_name,email:client.c_email,quote:sendText(),note:client.c_note||'—'};for(const k in FORM.e)if(FORM.e[k])p.set(FORM.e[k],v[k]||'');return FORM.url+'?'+p.toString()}
@@ -1775,7 +1848,7 @@ $('cur').onchange=e=>{cur=e.target.value;try{localStorage.setItem('sdcur',cur)}c
 
 /* sound: chiptune loop and Moku's voice blips, synthesised with Web Audio */
 let AC=null,master=null,sndOn=true,bgmT=null,bgmStep=0,bgmNext=0;try{sndOn=localStorage.getItem('sd-snd')!=='off'}catch(_){}
-const SND_L={zh:['音效開','音效關'],en:['Sound on','Sound off'],ja:['サウンド オン','サウンド オフ'],nan:['聲音開','聲音關'],hak:['聲音開','聲音關'],yue:['聲音開','聲音關'],fr:['Son activé','Son coupé'],de:['Ton an','Ton aus'],es:['Sonido activado','Sonido desactivado'],esl:['Sonido activado','Sonido desactivado']};
+const SND_L={zh:['音效開','音效關'],en:['Sound on','Sound off'],ja:['サウンド オン','サウンド オフ'],nan:['聲音開','聲音關'],hak:['聲音開','聲音關'],yue:['聲音開','聲音關'],fr:['Son activé','Son coupé'],de:['Ton an','Ton aus'],es:['Sonido activado','Sonido desactivado'],esl:['Sonido activado','Sonido desactivado'],th:['เปิดเสียง','ปิดเสียง']};
 function sndLabel(){const l=(SND_L[lang]||SND_L.zh);$('snd').textContent=(sndOn?'♪ ':'♪̸ ')+l[sndOn?0:1];$('snd').setAttribute('aria-pressed',String(sndOn))}
 function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination)}catch(_){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
 function tone(f,t,d,type,g){const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(master);o.start(t);o.stop(t+d+.02)}
@@ -1878,7 +1951,7 @@ if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{dow
 @media(min-width:800px){
  .sec{display:grid;grid-template-columns:auto minmax(0,1fr) clamp(140px,16vw,230px);column-gap:clamp(22px,3vw,44px);align-items:start;padding-top:22px}
  .about .sec h2{writing-mode:vertical-rl;text-orientation:mixed;font-size:clamp(54px,6vw,92px);line-height:1;border-bottom:0;border-right:1px solid var(--ink);padding:0 clamp(12px,1.6vw,22px) 0 0;margin:0;min-height:3.4em;letter-spacing:.02em}
- :lang(en) .about .sec h2,:lang(fr) .about .sec h2{letter-spacing:-.01em;font-size:clamp(34px,3.4vw,48px);max-height:7.8em;line-height:1.05;min-height:0}
+ :lang(en) .about .sec h2,:lang(fr) .about .sec h2,:lang(th) .about .sec h2{letter-spacing:-.01em;font-size:clamp(34px,3.4vw,48px);max-height:7.8em;line-height:1.05;min-height:0}
  .sec .body{padding-top:4px}
  .bign{position:static;align-self:start;justify-self:end;font-size:clamp(120px,14vw,210px);margin-top:-.1em}
 }
@@ -1914,4 +1987,5 @@ html{overflow-x:clip}
 .opts.big .opt:hover,.opts.big .opt:focus-visible{background:var(--ink);color:var(--bg)}
 .opts.big .opt:hover small,.opts.big .opt:focus-visible small{color:var(--bg)}
 .saytl{margin:-10px 0 18px;padding-left:12px;border-left:3px solid var(--leaf);font:400 15px/1.65 "Noto Sans","Noto Sans TC","Helvetica Neue",Arial,sans-serif;color:var(--sub);overflow-wrap:anywhere}
+:lang(th) :is(h1,h2,h3,.kicker,.folio,.mode,.name,.rt,#cardT){letter-spacing:0!important}:lang(th) :is(h1,#cardT,.about h2){line-height:1.35!important;font-weight:700!important}
 </style>
