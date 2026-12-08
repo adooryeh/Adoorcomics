@@ -1288,8 +1288,13 @@ const CUR_DEF={zh:'USD',nan:'USD',hak:'USD',en:'GBP',ja:'JPY',fr:'EUR',es:'EUR',
 let cur=null;try{cur=localStorage.getItem('sdcur')}catch(e){}
 const KINDS=['comic','illus','cover','line','live','portrait','motion','graphic','web','packI','packD'];const KCAT={draw:['comic','illus','packI','line','live','portrait'],design:['cover','packD','graphic','motion','web']};const BULK=['illus','cover','line','graphic','packI','packD'];
 const DET={comic:['bw','color'],illus:['a6','a5i','a4i','a3i','a2i'],cover:['art','full'],line:['st','an'],mural:['in','out'],live:['sk','lg'],portrait:['hd','hb','fb'],motion:['mg','fbf'],graphic:['po','dm','logo','pg'],web:['wd','wb'],packI:['pi1','pi2'],packD:['pd1','pd2','pd3']};
-const PRESET={comic:[4,8,16,32],illus:[1,3,6,12],cover:[1,2,3,5],line:[8,16,24,32,40],mural:[2,5,10,20],live:[2,4,6,8],portrait:[2,3,4,6],motion:[5,15,30,60],graphic:[1,2,4,8],web:[1,3,5,10],packI:[1,3,5,10],packD:[1,3,5,10]};const LINE_N=[8,16,24,32,40];
-const PERIOD=[['m1',1],['m3',1.5],['m6',2],['y1',2.5]],PER_K=Object.fromEntries(PERIOD),BIG_MIN=50000;
+const PRESET={comic:[4,8,16,32],illus:[1,3,6,12],cover:[1,2,3,5],line:[8,16,24,32,40],mural:[2,5,10,20],live:[2,4,6,8],portrait:[2,3,4,6],motion:[5,15,30,60],graphic:[1,2,4,8],pg:[8,16,32,64],web:[1,3,5,10],packI:[1,3,5,10],packD:[1,3,5,10]};const LINE_N=[8,16,24,32,40];
+const PERIOD=[['m1',1],['m3',1.5],['m6',2],['y1',2.5]],PER_K=Object.fromEntries(PERIOD),BIG_MIN=50000,PG_MIN=8000;
+/* 內頁編排：以頁計價，有低消 */
+const unitKey=it=>it.kind==='graphic'&&it.detail==='pg'?'pg':it.kind;
+{const q={zh:'這本大約幾頁呢？',nan:'這本大概幾頁咧？\u0001Tsit pún tāi-khài kuí ia̍h--leh?\u0002',hak:'這本大約幾多頁？'},m={zh:'低消 NT$8,000',en:'minimum NT$8,000',ja:'最低料金 NT$8,000',nan:'低消 NT$8,000',hak:'低消 NT$8,000',fr:'minimum NT$8 000',es:'mínimo NT$8.000',esl:'mínimo NT$8,000'};
+for(const k in T){const t=T[k],n=m[k]||m.en,cjk=['zh','ja','nan','hak'].includes(k);t.unit={...t.unit,pg:t.unit.comic};t.qty={...t.qty,pg:(q[k]||t.qty.comic)+'\n'+n[0].toUpperCase()+n.slice(1)+(cjk?'。':'.')};t.detH={...t.detH,pg:t.detH.pg?t.detH.pg+(cjk?'，':', ')+n:n[0].toUpperCase()+n.slice(1)}}}
+
 const USE_K=[1,1.25,1.25,2,3,1,1.5],TERR_K=[1,1.5];
 const ISO='TW JP KR CN HK MO SG MY TH VN PH ID IN US CA MX BR AR CL CO PE GB IE FR DE IT ES PT NL BE LU CH AT DK SE NO FI IS PL CZ SK HU RO BG GR HR SI RS BA ME MK AL EE LV LT UA MD BY RU TR IL AE SA QA KW BH OM JO LB EG MA TN DZ ZA NG KE GH ET TZ UG AU NZ FJ PG MN KZ UZ KG TJ TM AF PK BD LK NP BT MM KH LA BN TL MV IR IQ SY YE CY MT MC LI AD SM VA CU DO JM HT PR TT BS BB BZ GT HN SV NI CR PA EC BO PY UY VE GY SR SN CI CM CD CG AO MZ ZW ZM MW MG MU RW BI SO SD SS LY NE ML BF TD GA GQ GN SL LR TG BJ MR GM GW CV ST SC KM DJ ER LS SZ BW NA GE AM AZ NC PF WS TO VU SB KI TV NR PW FM MH GL FO GI IM JE GG'.split(' ');
 const $=id=>document.getElementById(id);
@@ -1312,9 +1317,9 @@ function cname(code,l=lang){const loc=LOC[l];try{regionNames[loc]=regionNames[lo
 function itemDays(it){if(it.kind==='line')return it.qty*P.hrs[it.detail||'st']+P.lineSet;if(it.kind==='mural')return it.qty*P.hrs[it.detail||'in']+P.muralDesign;if(it.kind==='live')return it.qty*P.hrs[it.detail||'sk']+P.livePrep;if(it.kind==='portrait')return it.qty;if(it.kind==='motion')return it.qty*P.hrs[it.detail||'mg']+P.motionSetup;if(it.kind==='packI'||it.kind==='packD')return it.qty*P.hrs[it.detail||(it.kind==='packI'?'pi1':'pd1')];if(it.kind==='web')return it.qty*P.hrs[it.detail||'wd']+P.webSetup;if(it.kind==='graphic')return it.qty*P.hrs[it.detail||'po'];if(it.kind==='illus'&&it.mix)return Object.entries(it.mix).reduce((a,[k,n])=>a+n*P.hrs[k],0)*sizeK(it);return(it.kind==='comic'?it.qty*P.panelsPerPage*(it.detail==='color'?1.5:1):it.qty*P.hrs[it.detail||(it.kind==='illus'?'a4i':'art')])*sizeK(it)}
 const sizeK=it=>it.size?(SIZES.find(x=>x[0]===it.size)||[0,1])[1]:1;
 const bulkK=it=>!BULK.includes(it.kind)||!it.qty?1:Math.max(.7,Math.pow(it.qty,-.1));
-function itemBase(it){const m=(it.use!=null?USE_K[it.use]:1)*(it.terr!=null?TERR_K[it.terr]:1)*bulkK(it)*(it.kind==='live'&&it.detail==='lg'?(it.buyout?P.lgBuy:P.lgK):1)*(it.period?PER_K[it.period]:1);const v=up100((it.kind==='portrait'?P.booth:0)+(it.kind==='comic'?it.qty*(it.detail==='color'?P.pageColour:P.pageBW)*sizeK(it):itemDays(it)*P.rate)*m);return it.size==='big'?Math.max(v,BIG_MIN*it.qty):v}
+function itemBase(it){const m=(it.use!=null?USE_K[it.use]:1)*(it.terr!=null?TERR_K[it.terr]:1)*bulkK(it)*(it.kind==='live'&&it.detail==='lg'?(it.buyout?P.lgBuy:P.lgK):1)*(it.period?PER_K[it.period]:1);const v=up100((it.kind==='portrait'?P.booth:0)+(it.kind==='comic'?it.qty*(it.detail==='color'?P.pageColour:P.pageBW)*sizeK(it):itemDays(it)*P.rate)*m);return it.size==='big'?Math.max(v,BIG_MIN*it.qty):unitKey(it)==='pg'&&it.qty?Math.max(v,PG_MIN):v}
 const terrLabel=(it,l=lang)=>it.terr===0&&it.country?cname(it.country,l):it.terr!=null?T[l].terr[it.terr]:'';
-function desc(it,l=lang){const t=T[l];return[t.kind[it.kind]+' '+t.qtyFmt(it.qty,t.unit[it.kind](it.qty)),it.mix?Object.entries(it.mix).filter(([,n])=>n).map(([k,n])=>t.det[k]+'×'+n).join(t.list||'、'):it.detail&&!(it.kind==='illus'&&it.size)?t.det[it.detail]:'',it.size?(it.size==='other'||it.size==='otherd'?it.sizeText:t.size[it.size]):'',it.kind==='portrait'?t.boothTag:'',it.period?t.perTag(t.per[it.period]):'',it.buyout?t.buyTag:'',it.abroad?t.travelTag:'',it.useCustom||(it.use!=null?t.use[it.use]:''),terrLabel(it,l)].filter(Boolean).join(t.sep)}
+function desc(it,l=lang){const t=T[l];return[t.kind[it.kind]+' '+t.qtyFmt(it.qty,t.unit[unitKey(it)](it.qty)),it.mix?Object.entries(it.mix).filter(([,n])=>n).map(([k,n])=>t.det[k]+'×'+n).join(t.list||'、'):it.detail&&!(it.kind==='illus'&&it.size)?t.det[it.detail]:'',it.size?(it.size==='other'||it.size==='otherd'?it.sizeText:t.size[it.size]):'',it.kind==='portrait'?t.boothTag:'',it.period?t.perTag(t.per[it.period]):'',it.buyout?t.buyTag:'',it.abroad?t.travelTag:'',it.useCustom||(it.use!=null?t.use[it.use]:''),terrLabel(it,l)].filter(Boolean).join(t.sep)}
 function totals(list){
   const D=list.reduce((a,it)=>a+itemDays(it),0),base=list.reduce((a,it)=>a+itemBase(it),0);
   const disc=D>=1040?.15:D>=520?.1:D>=176?.05:0;
@@ -1337,9 +1342,9 @@ function steps(){
     kindCat:{say:draft.useCustom&&draft.use!=null?l.mapped(draft.useCustom,l.use[draft.use],USE_K[draft.use]):l.kindQ,
       opts:['draw','design'].map(c=>[l.kcat[c],KCAT[c].map(k=>l.kind[k]).join(['en','fr','es','esl'].includes(lang)?', ':'、'),()=>{draft.cat=c;return'kind'},c])},
     kind:{say:l.kcatQ[draft.cat||'draw'],
-      opts:(KCAT[draft.cat]||KINDS).map(k=>[l.kind[k],l.kindH[k],()=>{draft.kind=k;delete draft.mix;if(k==='packI'||k==='packD')draft.use=3;delete draft.qty;delete draft.detail;return k==='live'?'liveType':'qty'},k])},
-    qty:{say:BULK.includes(draft.kind)?l.qty[draft.kind]+'\n'+l.bulk:l.qty[draft.kind],num:true},
-    detail:draft.kind==='illus'&&draft.use!==4&&draft.qty>1?{say:l.mixQ(draft.qty),mix:true}:draft.kind==='illus'&&draft.use===4?{say:l.sizeCatQ,opts:['p','d'].map(c=>[l.cat[c],l.catH[c],()=>{draft.detail='a4i';draft.sizeCat=c;return'size'}])}:{say:l.dq[draft.kind],opts:(DET[draft.kind]||[]).map(v=>[l.det[v],l.detH[v]||'',()=>{if(v==='an'&&draft.qty>24){$('err').textContent=l.lineAnErr;return null}draft.detail=v;if(['live','mural'].includes(draft.kind))return'where';return draft.use===4&&['comic','illus','cover'].includes(draft.kind)?'sizeCat':'terr'}])},
+      opts:(KCAT[draft.cat]||KINDS).map(k=>[l.kind[k],l.kindH[k],()=>{draft.kind=k;delete draft.mix;if(k==='packI'||k==='packD')draft.use=3;delete draft.qty;delete draft.detail;return k==='live'?'liveType':k==='graphic'?'detail':'qty'},k])},
+    qty:{say:unitKey(draft)==='pg'?l.qty.pg:BULK.includes(draft.kind)?l.qty[draft.kind]+'\n'+l.bulk:l.qty[draft.kind],num:true},
+    detail:draft.kind==='illus'&&draft.use!==4&&draft.qty>1?{say:l.mixQ(draft.qty),mix:true}:draft.kind==='illus'&&draft.use===4?{say:l.sizeCatQ,opts:['p','d'].map(c=>[l.cat[c],l.catH[c],()=>{draft.detail='a4i';draft.sizeCat=c;return'size'}])}:{say:l.dq[draft.kind],opts:(DET[draft.kind]||[]).map(v=>[l.det[v],l.detH[v]||'',()=>{if(v==='an'&&draft.qty>24){$('err').textContent=l.lineAnErr;return null}if(draft.kind==='graphic'){if(draft.detail!==v)delete draft.qty;draft.detail=v;return'qty'}draft.detail=v;if(['live','mural'].includes(draft.kind))return'where';return draft.use===4&&['comic','illus','cover'].includes(draft.kind)?'sizeCat':'terr'}])},
     liveType:{say:l.liveTypeQ,opts:[['live','sk'],['live','lg'],['mural','in'],['mural','out']].map(([k,d])=>[k==='mural'?l.kind.mural+l.sep+l.det[d]:l.det[d],k==='mural'?l.kindH.mural:l.kindH.liveHr,()=>{draft.kind=k;draft.detail=d;delete draft.qty;return'qty'}])},
     buyout:{say:l.buyQ,opts:[[l.buyNo,l.buyNoH,()=>{draft.buyout=false;return'where'}],[l.buyYes,l.buyYesH,()=>{draft.buyout=true;return'where'}]]},
     where:{say:l.whereQ,opts:[[l.whereTW,'',()=>{draft.abroad=false;return'terr'}],[l.whereAbroad,l.whereAbroadH,()=>{draft.abroad=true;return'terr'}]]},
@@ -1452,12 +1457,12 @@ function render(st){
     paint();ctl.querySelector('#mixOk:not([disabled]),[data-v="1"]:not([disabled])')?.focus({preventScroll:true});return;
   }
   if(st.num){
-    const pre=PRESET[draft.kind],u=n=>l.unit[draft.kind](n);
+    const pre=PRESET[unitKey(draft)],u=n=>l.unit[unitKey(draft)](n);
     ctl.innerHTML=`<div class="num"><input id="qty" type="number" inputmode="numeric" min="1" max="2000" value="${draft.qty||pre[1]}" aria-label="${esc(l.kind[draft.kind])}">${pre.map(p=>`<button class="chip" type="button" data-p="${p}">${esc(l.qtyFmt(p,u(p)))}</button>`).join('')}<button class="chip go" type="button" id="ok">${esc(l.ok)} ▶</button></div>`;
     const inp=$('qty');
     ctl.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.p;draft.qty=+b.dataset.p;draw()});
     inp.oninput=()=>{const v=Math.round(+inp.value);if(v>=1&&v<=2000){draft.qty=v;draw()}};
-    const ok=()=>{const v=Math.round(+inp.value);if(!(v>=1&&v<=2000)){$('err').textContent=l.qtyErr;return}if(draft.kind==='line'&&!LINE_N.includes(v)){$('err').textContent=l.lineQtyErr;return}draft.qty=v;if(draft.kind==='portrait'){delete draft.detail;go('terr');return}go(draft.kind==='live'&&draft.detail==='lg'?'buyout':['live','mural'].includes(draft.kind)&&draft.detail?'where':'detail')};
+    const ok=()=>{const v=Math.round(+inp.value);if(!(v>=1&&v<=2000)){$('err').textContent=l.qtyErr;return}if(draft.kind==='line'&&!LINE_N.includes(v)){$('err').textContent=l.lineQtyErr;return}draft.qty=v;if(draft.kind==='portrait'){delete draft.detail;go('terr');return}if(draft.kind==='graphic'){go('terr');return}go(draft.kind==='live'&&draft.detail==='lg'?'buyout':['live','mural'].includes(draft.kind)&&draft.detail?'where':'detail')};
     $('ok').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()};
     draft.qty=draft.qty||+inp.value;draw();inp.focus({preventScroll:true});return;
   }
